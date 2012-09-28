@@ -5,9 +5,10 @@ The FlowVisor CLI (utilities/fvcli in the source repository) provides control ac
 
 The CLI takes command line arguments for connection information:
 
-| -u | User | 
+[| -u | User | 
 | -n | Hostname or IP of FlowVisor |
-| -p | RPC Port Number (defaults to 8080) |
+| -p | RPC Port Number (defaults to 8080) |]
+
 
 
  Command 
