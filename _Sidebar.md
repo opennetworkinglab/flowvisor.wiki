@@ -4,7 +4,7 @@
     * from [binary](https://github.com/OPENNETWORKINGLAB/flowvisor/wiki/Installation-from-Binary)
 * [FlowVisor FAQ](https://github.com/OPENNETWORKINGLAB/flowvisor/wiki/FAQ)
 * [CLI User Guide](https://github.com/OPENNETWORKINGLAB/flowvisor/wiki/CLI)
-* Papers
+* [Papers](https://github.com/OPENNETWORKINGLAB/flowvisor/wiki/Papers)
 * Development
     * Design Documents
         * API Changes
