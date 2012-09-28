@@ -1,4 +1,4 @@
-# CLI User Guide
+= CLI User Guide
 
                     
 The FlowVisor CLI (utilities/fvcli in the source repository) provides control access to FlowVisor while keeping the connection open such that the user doesni''t have to constantly use fvctl at the commandline
@@ -8,9 +8,6 @@ The CLI takes command line arguments for connection information:
 | -u | User | 
 | -n | Hostname or IP of FlowVisor |
 | -p | RPC Port Number (defaults to 8080) |
-[FVCLI Arguments]
-
-[table][FVCLI Arguments]
 
 
 
