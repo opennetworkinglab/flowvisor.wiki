@@ -1,2 +1,3 @@
-As of right now, we have binary for all platforms that can run a java application and support debian packages. 
+Install ant and java in order to build flowvisor:
 
+`apt-get -y install ant sun-java6-jdk`
