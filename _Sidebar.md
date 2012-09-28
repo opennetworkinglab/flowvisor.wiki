@@ -2,7 +2,7 @@
 * Installation
     * from [source](https://github.com/OPENNETWORKINGLAB/flowvisor/wiki/Installation-from-Source)
     * from [binary](https://github.com/OPENNETWORKINGLAB/flowvisor/wiki/Installation-from-Binary)
-* FlowVisor FAQ
+* [FlowVisor FAQ](https://github.com/OPENNETWORKINGLAB/flowvisor/wiki/FAQ)
 * CLI User Guide
 * Papers
 * Development
