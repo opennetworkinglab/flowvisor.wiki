@@ -14,4 +14,3 @@ Limit Types
 # Set of priorities slice has access to - assigns a certain set of priorities to a slice, these priorities would be mapped to the priorities pushed in a flow mod from a controller. This is a poor man''s virtualized priorities.
 # Limit flow timeout values - FV should handle flow timeout. Possibly by re-writing them to some (small-ish) value and reinstalling flowmod for the time the controller expects the flow to be installed.
 
-                    
