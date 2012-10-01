@@ -15,8 +15,8 @@
              * [Output](https://github.com/OPENNETWORKINGLAB/flowvisor/wiki/Output-Action)
         * Messages
              * [FlowMod](https://github.com/OPENNETWORKINGLAB/flowvisor/wiki/FlowMod-Message)
-             * [Packet In](https://github.com/OPENNETWORKINGLAB/flowvisor/wiki/PacketIn)
-             * [Packet Out] (https://github.com/OPENNETWORKINGLAB/flowvisor/wiki/PacketOut)
+             * [Packet In](https://github.com/OPENNETWORKINGLAB/flowvisor/wiki/Packet-In)
+             * [Packet Out] (https://github.com/OPENNETWORKINGLAB/flowvisor/wiki/Packet-Out)
              * [Statistics]((https://github.com/OPENNETWORKINGLAB/flowvisor/wiki/Statistics)
 * Processes
     * [Filing New Issues]((https://github.com/OPENNETWORKINGLAB/flowvisor/wiki/Filing-New-Issues)
