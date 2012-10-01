@@ -14,6 +14,7 @@ As of right now, we have binary for all platforms that can run a java applicatio
 First obtain the repository public key:
 
 `$ wget http://updates.onlab.us/debian/onlab-repo.gpg`
+
 `$ sudo apt-get add onlab-repo.gpg`
 
 Then, update your apt database:
@@ -38,6 +39,8 @@ or
 
 `$ sudo /etc/init.d/flowvisor start`
 (runs FlowVisor as user flow visor)
+
+### Note
 
 All configuration changes are done in the db in place during the execution. If you would like to dump the contents of the db, run:
 
