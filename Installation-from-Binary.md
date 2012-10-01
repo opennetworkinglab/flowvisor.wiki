@@ -38,7 +38,7 @@ Now, you can run FlowVisor by running (make sure you run it as the flow visor us
 or
 
 `$ sudo /etc/init.d/flowvisor start`
-(runs FlowVisor as user flow visor)
+(runs FlowVisor as user flowvisor)
 
 ### Note
 
