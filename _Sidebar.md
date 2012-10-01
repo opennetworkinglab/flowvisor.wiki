@@ -7,10 +7,8 @@
 * [Papers](https://github.com/OPENNETWORKINGLAB/flowvisor/wiki/Papers)
 * Development
     * Design Documents
-        * API Changes
-        * Performance Improvements in FlowSpace Storage
-        * Replacement of Configuration backend
-        * Resource and Slice limits
+        * [API Changes](https://github.com/OPENNETWORKINGLAB/flowvisor/wiki/API-Changes)
+        * [Resource and Slice limits](https://github.com/OPENNETWORKINGLAB/flowvisor/wiki/Resource-and-slice-limits)
     * Architecture
         * IO Overview
         * Actions
