@@ -36,4 +36,10 @@ or
 
 `sudo /etc/init.d/flowvisor start`
 
+### Note
+
+All configuration changes are done in the db in place during the execution. If you would like to dump the contents of the db, run:
+
+`$ fvctl dumpConfig config.json`
+
 Good luck!
