@@ -1,11 +1,11 @@
-# API Changes
+= API Changes
 
-## Description
+== Description
 
 We are transitioning the API to JSON from XMLRPC. The API syntax may change in some areas and therefore this document is intended to details these changes.
 
 
-## JSON-RPC API
+== JSON-RPC API
 
 Wire protocol is given below.
 
