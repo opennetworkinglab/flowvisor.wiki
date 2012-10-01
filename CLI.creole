@@ -10,7 +10,7 @@ The CLI takes command line arguments for connection information:
 | -p | RPC Port Number (defaults to 8080) |
 
 
-|=Command | Description | 
+|=Command |=Description | 
 | add slice | Interactive tool for adding a slice |
 | change slice "<name>" [flowvisor:flowspace] | Interactive tool for modifying a slice config \\ Using the optional flowspace parameter starts a sub-interpreter for manipulating the flowspace of a slice. |
 | exit | Exits the CLI |
