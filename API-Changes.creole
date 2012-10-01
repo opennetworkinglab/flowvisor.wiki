@@ -1,0 +1,1427 @@
+
+
+    
+        FlowVisor : API Changes
+        
+        
+    
+
+    
+        
+            
+                
+                    
+                                                
+                            FlowVisor : API Changes
+                        
+                    
+
+                    
+                        This page last changed on Feb 13, 2012 by alshabib.
+                    
+                
+
+                
+                    
+                    
+
+DRAFT
+
+
+
+
+
+
+    Description
+
+    JSON-RPC API
+
+    Wire Protocol
+
+    Basic Notation
+    Getting Started
+    Methods
+
+    getSliceList
+    createSlice
+    updateSlice
+    removeSlice
+    getSliceInfo
+    getSliceStats
+    getDatapathStats
+    getDatapathFlowDB
+    getFlowSpace
+    removeFlowSpace
+    addFlowSpace
+    updateFlowSpace
+    getDatapaths
+    getDatapathInfo
+    getLinks
+
+
+
+
+Description
+
+We are transitioning the API to JSON from XMLRPC. The API syntax may change in some areas and therefore this document is intended to details these changes.
+
+
+JSON-RPC API
+
+Wire protocol is given below.
+
+
+
+
+ Command Name 
+ Description 
+
+
+ getSliceList 
+ Fetches the list of slices configured at the FlowVisor 
+
+
+ createSlice 
+  Creates the specified slice
+
+
+ updateSlice 
+  Modifies the slice with the supplied information. 
+
+
+ removeSlice 
+  Removes a slice 
+
+
+ getSliceInfo 
+  Fetches slice attributes such as controller url, email, etc 
+
+
+ getSliceStats 
+  Obtains the per slice counter for drop, send and receive packets. 
+
+
+ updatePasswd 
+ Changes a slice password 
+
+
+ updateAdminPasswd 
+ Changes the admin (ie. fvadmin) password 
+
+
+ getDatapathStats 
+  Returns number of packets received, send to and drop by the classifier associated to this switch
+
+
+ getDatapathFlowDB 
+  Returns the flow rules that have been pushed to a dpid 
+
+
+ getFlowSpace 
+Returns the flowspace (potentially per slice) defined at the FlowVisor 
+
+
+ removeFlowSpace 
+ Given a FlowVisor flowentry id, remove it. 
+
+
+ addFlowSpace 
+  Create a FlowVisor flowentry given a dpid, priority, match parameters and slice permission (action list) 
+
+
+ updateFlowSpace 
+ Given a dpid, priority, match, action list, replace flowentry at id id.
+
+
+ getDatapaths 
+ returns a list of dpids seen by the FlowVisor
+
+
+ getDatapathInfo 
+ Given a dpid, returns the features advertised by the switch 
+
+
+ getLinks 
+  Returns the set of switch connections discovered by FlowVisor 
+
+
+ ping 
+  Returns a pong with the original message msg 
+
+
+ registerCallback 
+ Registers a callback, which will be called if the topology changes 
+
+
+ unregisterCallback  
+ removes all or a specific callback set by this user 
+
+
+ setFloodPerm 
+  Sets the flood permission for a slice forslice. If no dpid is passed then this slice has flood permission for all dpids. 
+
+
+ getFloodPerm 
+ Get the flood permission for a given dpid. If no dpid return the flood permission for the default case. 
+
+
+ setLoggingFacility 
+ Sets the logging facility 
+
+
+ getLoggingFacility 
+ Gets the logging facility. 
+
+
+ setLoggingIdent 
+ Sets the logging identifier. 
+
+
+ getLoggingIdent 
+ Gets the logging identifier. 
+
+
+ setFlowTracking 
+ Enables/Disables flow tracking 
+
+
+ getFlowTracking 
+ Returns the status of flow tracking. 
+
+
+ setStatsDescription  
+  Enables/Disables statistics description field translation to a human readable format 
+
+
+ getStatsDescription 
+ Returns the status of stats description switch. 
+
+
+ setDropPolicy 
+ Sets the drop policy to policy ('exact' or 'rule') for slice slicename 
+
+
+ getDropPolicy 
+ Get the drop policy for slice *slicename 
+
+
+ setRecvLLDP 
+ Sets whether slice slicename receives all lldp messages. 
+
+
+ getRecvLLDP 
+ Get the lldp spam status for slice *slicename 
+
+
+
+
+
+
+Wire Protocol
+
+Basic Notation
+
+The descriptions below use the following shorthand notations for JSON
+values.  Additional notation is presented later.
+
+&lt;string&gt;
+
+    A JSON string.
+
+&lt;id&gt;
+
+    A JSON string matching [a-zA-Z_][a-zA-Z0-9_]*.
+
+&lt;boolean&gt;
+
+    A JSON true or false value.
+
+&lt;number&gt;
+
+    A JSON number.
+
+&lt;integer&gt;
+
+    A JSON number with an integer value, within a certain range
+    (currently -2**63...+2**63-1).
+
+&lt;method&gt;
+
+    A method from the table given above
+
+&lt;args&gt;
+
+   An object of key/value JSON types that serve as arguments to a method.
+
+&lt;result&gt;
+
+   Any valid combination of JSON types.
+
+
+
+Getting Started
+
+HTTP POST must be used to invoke JSON-RPC methods, GET will not work.
+
+Request: HTTP POST to /flowvisorservice-v1
+
+Question
+Do we want to use 'flowvisorservice-v1'? In my opinion we may need (someday) to provide a significantly different service or some orthogonal API. 
+
+
+
+		{"jsonrpc" : "2.0",  "method" : "&lt;method&gt;",  "params" :  &lt;args&gt; ,  "id" : &lt;id&gt;}
+		
+
+
+The 'params' field may be omitted. 
+
+
+
+Response:
+
+
+
+		{"jsonrpc" : "2.0", "result" : &lt;result&gt;, "error" : &lt;errorobj&gt;, "id" : &lt;id&gt; }
+		
+
+
+The 'result' must not exist if there has been an error. Conversely, 'error' must not exist if there has not been an error.
+
+The errorobj has the following structure:
+
+
+
+		{ "code" : &lt;number&gt;, "message" : &lt;string&gt;, "data" : &lt;jsonobj&gt; }
+		
+
+
+Methods
+
+It is assumed here that all input to methods will take the form of a request object. Therefore the 'method' field will be filled with the actual method name and the 'params' will take the arguments to this method. In a similar manner all response will be of the form of a response object. In the following, the 'results' and 'params' fields are explained using JSON schema while the remaining parts of the objects are shown for completeness.
+
+getSliceList
+
+
+
+ Request 
+ Response 
+
+
+
+
+		{"jsonrpc" : "2.0",  "method" : "getSliceList",  "id" : &lt;id&gt;}
+		
+ 
+  
+
+		{"jsonrpc" : "2.0", 
+"result" : { 
+   "type" : "array", uniqueItems : true, 
+   "items" : [ "&lt;string&gt;",  "&lt;string&gt;", ... ], 
+}
+"error" : &lt;errorobj&gt; , "id" : &lt;id&gt; 
+}
+		
+
+
+
+
+
+Errors
+
+
+
+ code 
+ message 
+ meaning 
+
+
+ -1 
+ Permission denied 
+ Access was denied to FlowVisor. 
+
+
+ -2 
+ Database error 
+ The internal db was not available. 
+
+
+ -1024 
+ Unknown Error 
+ An unknown error occurred. 
+
+
+
+
+
+
+createSlice
+
+
+
+ Request 
+ Response 
+
+
+
+
+		{"jsonrpc" : "2.0",  "method" : "createSlice", params :  { 
+"type" : "object",
+   "items" : {
+      "name" : { "type" : "&lt;string&gt;" }, 
+      "controller_host" : { "type" : "&lt;string&gt;" },
+      "controller_port" : { "type" : "&lt;number&gt;" } ,
+      "email" : { "type" : "&lt;string&gt;", "pattern" : "[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,4}" },
+      "drop_policy" : { "type" : "&lt;string&gt;", "enum" : ["exact", "rule"], optional : true },
+      "recv_lldp" : { "type" : "&lt;boolean&gt;", optional : true },
+   }
+}
+"id" : &lt;id&gt;}
+		
+ 
+  
+
+		{"jsonrpc" : "2.0", 
+"result" : { 
+   "type" : "boolean", 
+   "items" : "&lt;boolean&gt;", 
+}
+, "error" : &lt;errorobj&gt; , "id" : &lt;id&gt; }
+		
+
+
+
+
+
+Errors
+
+
+
+ code 
+ message 
+ meaning 
+
+
+ -1 
+ Permission denied 
+ Access was denied to FlowVisor. 
+
+
+ -2 
+ Database error 
+ The internal db was not available. 
+
+
+ -4 
+ Duplicate Slice 
+ A slice with this host port pair already exists. 
+
+
+ -8 
+ Illegal Name 
+ An invalid slice name was provided. 
+
+
+ -16 
+ Illegal email 
+ The email address provided is invalid. 
+
+
+ -32 
+ Illegal Policy 
+ The drop policy provided is invalid. 
+
+
+ -1024 
+ Unknown Error 
+ An unknown error occurred. 
+
+
+
+
+
+updateSlice
+
+
+
+ Request 
+ Response 
+
+
+
+
+		{"jsonrpc" : "2.0",  "method" : "updateSlice", params :  { 
+"type" : "object",
+   "items" : {
+      "name" : { "type" : "&lt;string&gt;" }, 
+      "controller_host" : { "type" : "&lt;string&gt;" },
+      "controller_port" : { "type" : "&lt;number&gt;" } ,
+      "email" : { "type" : "&lt;string&gt;", "pattern" : "[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,4}" },
+      "drop_policy" : { "type" : "&lt;string&gt;", "enum" : ["exact", "rule"], optional : true },
+      "recv_lldp" : { "type" : "&lt;boolean&gt;", optional : true },
+   }
+}
+"id" : &lt;id&gt;}
+		
+ 
+  
+
+		{"jsonrpc" : "2.0", 
+"result" : { 
+   "type" : "boolean" 
+}
+, "error" : &lt;errorobj&gt; , "id" : &lt;id&gt; }
+		
+
+
+
+
+
+Errors
+
+
+
+ code 
+ message 
+ meaning 
+
+
+ -1 
+ Permission denied 
+ Access was denied to FlowVisor. 
+
+
+ -2 
+ Database error 
+ The internal db was not available. 
+
+
+ -4 
+ Duplicate Slice 
+ A slice with this host port pair already exists. 
+
+
+ -8 
+ Illegal Name 
+ An invalid slice name was provided. 
+
+
+ -16 
+ Illegal email 
+ The email address provided is invalid. 
+
+
+ -32 
+ Illegal Policy 
+ The drop policy provided is invalid. 
+
+
+ -1024 
+ Unknown Error 
+ An unknown error occurred. 
+
+
+
+
+
+removeSlice
+
+
+
+ Request 
+ Response 
+
+
+
+
+		{"jsonrpc" : "2.0",  "method" : "createSlice", params :  { 
+   "id" : { "type" : "&lt;number&gt;" }
+}
+"id" : &lt;id&gt;}
+		
+ 
+  
+
+		{"jsonrpc" : "2.0", 
+"result" : { 
+   "type" : "&lt;boolean&gt;" 
+}
+, "error" : &lt;errorobj&gt; , "id" : &lt;id&gt; }
+		
+
+
+
+
+
+Errors
+
+
+
+ code 
+ message 
+ meaning 
+
+
+ -1 
+ Permission denied 
+ Access was denied to FlowVisor. 
+
+
+ -2 
+ Database error 
+ The internal db was not available. 
+
+
+ -4 
+ Unknown id 
+ The given id was not found. 
+
+
+ -1024 
+ Unknown Error 
+ An unknown error occurred. 
+
+
+
+
+getSliceInfo
+
+
+
+ Request 
+ Response 
+
+
+
+
+		{"jsonrpc" : "2.0",  "method" : "getSliceInfo", params :  { 
+   "name" : { "type" : "&lt;string&gt;" }
+}
+"id" : &lt;id&gt;}
+		
+ 
+  
+
+		{"jsonrpc" : "2.0", "result" : { 
+ "type" : "object",
+   "items" : {
+      "name" : { "type" : "&lt;string&gt;" }, 
+      "controller_host" : { "type" : "&lt;string&gt;" },
+      "controller_port" : { "type" : "&lt;number&gt;" } ,
+      "email" : { "type" : "&lt;string&gt;", "pattern" : "[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,4}" },
+      "drop_policy" : { "type" : "&lt;string&gt;", "enum" : ["exact", "rule"] },
+      "recv_lldp" : { "type" : "&lt;boolean&gt;"},
+   }
+}, "error" : &lt;errorobj&gt; , "id" : &lt;id&gt; }
+		
+
+
+
+
+
+Errors
+
+
+
+ code 
+ message 
+ meaning 
+
+
+ -1 
+ Permission denied 
+ Access was denied to FlowVisor. 
+
+
+ -2 
+ Database error 
+ The internal db was not available. 
+
+
+ -4 
+ Unknown slice 
+ The given slice name was not found. 
+
+
+ -1024 
+ Unknown Error 
+ An unknown error occurred. 
+
+
+
+
+
+getSliceStats
+
+
+
+ Request 
+ Response 
+
+
+
+
+		{"jsonrpc" : "2.0",  "method" : "getSliceStats", params :  { 
+   "name" : { "type" : "&lt;string&gt;" }
+}
+"id" : &lt;id&gt;}
+		
+ 
+  
+
+		{"jsonrpc" : "2.0", "result" : { 
+ "type" : "object",
+   "items" : {
+      "send" : { "type" : "&lt;number&gt;" }, 
+      "recv" : { "type" : "&lt;number&gt;" },
+      "drop" : { "type" : "&lt;number&gt;" } ,
+   }
+}, "error" : &lt;errorobj&gt; , "id" : &lt;id&gt; }
+		
+
+
+
+
+
+Errors
+
+
+
+ code 
+ message 
+ meaning 
+
+
+ -1 
+ Permission denied 
+ Access was denied to FlowVisor. 
+
+
+ -2 
+ Database error 
+ The internal db was not available. 
+
+
+ -4 
+ Unknown slice 
+ The given slice name was not found. 
+
+
+ -1024 
+ Unknown Error 
+ An unknown error occurred. 
+
+
+
+
+getDatapathStats
+
+
+
+ Request 
+ Response 
+
+
+
+
+		{"jsonrpc" : "2.0",  "method" : "getDatapathStats", params :  { 
+   "dpid" : { "type" : "&lt;number&gt;", "type" : "&lt;string&gt;" }
+}
+"id" : &lt;id&gt;}
+		
+ 
+  
+
+		{"jsonrpc" : "2.0", "result" : { 
+ "type" : "object",
+   "items" : {
+      "send" : { "type" : "&lt;number&gt;" }, 
+      "recv" : { "type" : "&lt;number&gt;" },
+      "drop" : { "type" : "&lt;number&gt;" } ,
+   }
+}, "error" : &lt;errorobj&gt; , "id" : &lt;id&gt; }
+		
+
+
+
+
+
+Errors
+
+
+
+ code 
+ message 
+ meaning 
+
+
+ -1 
+ Permission denied 
+ Access was denied to FlowVisor. 
+
+
+ -2 
+ Database error 
+ The internal db was not available. 
+
+
+ -4 
+ Unknown datapath 
+ The given datapath name was not found. 
+
+
+ -1024 
+ Unknown Error 
+ An unknown error occurred. 
+
+
+
+
+
+getDatapathFlowDB
+
+
+
+ Request 
+ Response 
+
+
+
+
+		{"jsonrpc" : "2.0",  "method" : "getDatapathFlowDB", params :  { 
+   "dpid" : { "type" : "&lt;number&gt;", "type" : "&lt;string&gt;" }
+}
+"id" : &lt;id&gt;}
+		
+ 
+  
+
+		{"jsonrpc" : "2.0", "result" : { 
+ "type" : "array",
+   "items" : [
+      "type" : "object",
+      "items" : { 
+        "id" : { "type" : "&lt;number&gt;" }, 
+        "dpid" : { "type" : "&lt;number&gt;" },
+        "priority" : { "type" : "&lt;number&gt;" },
+        "in_port" : { "type" : "&lt;number&gt;" },     
+        "dl_vlan" : { "type" : "&lt;number&gt;" },
+        "dl_vpcp" : { "type" : "&lt;number&gt;" },
+        "dl_src" : { "type" : "&lt;number&gt;" },
+        "dl_dst" : { "type" : "&lt;number&gt;" },
+        "dl_type" : { "type" : "&lt;number&gt;" },
+        "nw_src" : { "type" : "&lt;number&gt;" },
+        "nw_dst" : { "type" : "&lt;number&gt;" },
+        "nw_proto" : { "type" : "&lt;number&gt;" },
+        "nw_tos" : { "type" : "&lt;number&gt;" },
+        "tp_src" : { "type" : "&lt;number&gt;" },
+        "tp_dst" : { "type" : "&lt;number&gt;" },
+        "wildcards" : { "type" : "&lt;number&gt;" }
+     }
+   ]
+}, "error" : &lt;errorobj&gt; , "id" : &lt;id&gt; }
+		
+
+
+
+
+
+Errors
+
+
+
+ code 
+ message 
+ meaning 
+
+
+ -1 
+ Permission denied 
+ Access was denied to FlowVisor. 
+
+
+ -2 
+ Database error 
+ The internal db was not available. 
+
+
+ -4 
+ Unknown datapath 
+ The given datapath name was not found. 
+
+
+ -8 
+ Flow tracking disabled 
+ Flow tracking is not enabled. 
+
+
+ -1024 
+ Unknown Error 
+ An unknown error occurred. 
+
+
+
+
+
+getFlowSpace
+
+
+
+ Request 
+ Response 
+
+
+
+
+		{"jsonrpc" : "2.0",  "method" : "getFlowSpace", params :  { 
+   "name" : { "type" : "&lt;string&gt;", optional : true }
+}
+"id" : &lt;id&gt;}
+		
+ 
+  
+
+		{"jsonrpc" : "2.0", "result" : { 
+ "type" : "array",
+   "items" : [
+      "type" : "object",
+      "items" : { 
+        "id" : { "type" : "&lt;number&gt;" }, 
+        "dpid" : { "type" : "&lt;number&gt;", optional : true },
+        "priority" : { "type" : "&lt;number&gt;" },
+        "in_port" : { "type" : "&lt;number&gt;", optional : true  },     
+        "dl_vlan" : { "type" : "&lt;number&gt;", optional : true  },
+        "dl_vpcp" : { "type" : "&lt;number&gt;", optional : true  },
+        "dl_src" : { "type" : "&lt;number&gt;", optional : true  },
+        "dl_dst" : { "type" : "&lt;number&gt;", optional : true  },
+        "dl_type" : { "type" : "&lt;number&gt;", optional : true  },
+        "nw_src" : { "type" : "&lt;number&gt;", optional : true  },
+        "nw_dst" : { "type" : "&lt;number&gt;", optional : true  },
+        "nw_proto" : { "type" : "&lt;number&gt;", optional : true  },
+        "nw_tos" : { "type" : "&lt;number&gt;", optional : true  },
+        "tp_src" : { "type" : "&lt;number&gt;", optional : true  },
+        "tp_dst" : { "type" : "&lt;number&gt;", optional : true  },
+        "wildcards" : { "type" : "&lt;number&gt;" },
+        "actions" : { "type" : "array",
+                      "items" : { "type" : "object",
+                                  "items" : {
+                                    "slicename" : { "type" : "number"},
+                                    "permission" : { "type" : "number"}
+                                  }
+                                }
+                    }            
+     }
+   ]
+}, "error" : &lt;errorobj&gt; , "id" : &lt;id&gt; }
+		
+
+
+
+
+
+Errors
+
+
+
+ code 
+ message 
+ meaning 
+
+
+ -1 
+ Permission denied 
+ Access was denied to FlowVisor. 
+
+
+ -2 
+ Database error 
+ The internal db was not available. 
+
+
+ -4 
+ Unknown slice 
+ The given slice name was not found. 
+
+
+ -1024 
+ Unknown Error 
+ An unknown error occurred. 
+
+
+
+
+
+
+
+removeFlowSpace
+
+
+
+ Request 
+ Response 
+
+
+
+
+		{"jsonrpc" : "2.0",  "method" : "removeFlowSpace", params :  { 
+   "id" : { "type" : "&lt;number&gt;" }
+}
+"id" : &lt;id&gt;}
+		
+ 
+  
+
+		{"jsonrpc" : "2.0", 
+"result" : { 
+   "type" : "&lt;boolean&gt;" 
+}
+, "error" : &lt;errorobj&gt; , "id" : &lt;id&gt; }
+		
+
+
+
+
+
+Errors
+
+
+
+ code 
+ message 
+ meaning 
+
+
+ -1 
+ Permission denied 
+ Access was denied to FlowVisor. 
+
+
+ -2 
+ Database error 
+ The internal db was not available. 
+
+
+ -4 
+ Unknown id 
+ The given id was not found. 
+
+
+ -1024 
+ Unknown Error 
+ An unknown error occurred. 
+
+
+
+
+
+
+addFlowSpace
+
+
+
+ Request 
+ Response 
+
+
+
+
+		{"jsonrpc" : "2.0",  "method" : "addFlowSpace", params :  { 
+   "type" : "object",
+      "items" : { 
+        "dpid" : { "type" : "&lt;number&gt;", optional : true },
+        "priority" : { "type" : "&lt;number&gt;" },
+        "in_port" : { "type" : "&lt;number&gt;", optional : true  },     
+        "dl_vlan" : { "type" : "&lt;number&gt;", optional : true  },
+        "dl_vpcp" : { "type" : "&lt;number&gt;", optional : true  },
+        "dl_src" : { "type" : "&lt;number&gt;", optional : true  },
+        "dl_dst" : { "type" : "&lt;number&gt;", optional : true  },
+        "dl_type" : { "type" : "&lt;number&gt;", optional : true  },
+        "nw_src" : { "type" : "&lt;number&gt;", optional : true  },
+        "nw_dst" : { "type" : "&lt;number&gt;", optional : true  },
+        "nw_proto" : { "type" : "&lt;number&gt;", optional : true  },
+        "nw_tos" : { "type" : "&lt;number&gt;", optional : true  },
+        "tp_src" : { "type" : "&lt;number&gt;", optional : true  },
+        "tp_dst" : { "type" : "&lt;number&gt;", optional : true  },
+        "wildcards" : { "type" : "&lt;number&gt;" },
+        "actions" : { "type" : "array",
+                      "items" : { "type" : "object",
+                                  "items" : {
+                                    "slicename" : { "type" : "number"},
+                                    "permission" : { "type" : "number"}
+                                  }
+                                }
+                    }            
+     }
+}
+"id" : &lt;id&gt;}
+		
+ 
+  
+
+		{"jsonrpc" : "2.0", "result" : { 
+ "id" : { "type" : "number"} 
+}, "error" : &lt;errorobj&gt; , "id" : &lt;id&gt; }
+		
+
+
+
+
+
+Errors
+
+
+
+ code 
+ message 
+ meaning 
+
+
+ -1 
+ Permission denied 
+ Access was denied to FlowVisor. 
+
+
+ -2 
+ Database error 
+ The internal db was not available. 
+
+
+ -4 
+ Unknown slice 
+ The given slice name was not found. 
+
+
+ -8 
+ Denied Permission 
+ Cannot apply the given permission to the slice. 
+
+
+ -1024 
+ Unknown Error 
+ An unknown error occurred. 
+
+
+
+
+
+
+
+updateFlowSpace
+
+
+
+ Request 
+ Response 
+
+
+
+
+		{"jsonrpc" : "2.0",  "method" : "updateFlowSpace", params :  { 
+   "type" : "object",
+      "items" : { 
+        "id" : { "type" : "&lt;number&gt;" },
+        "dpid" : { "type" : "&lt;number&gt;", optional : true },
+        "priority" : { "type" : "&lt;number&gt;" },
+        "in_port" : { "type" : "&lt;number&gt;", optional : true  },     
+        "dl_vlan" : { "type" : "&lt;number&gt;", optional : true  },
+        "dl_vpcp" : { "type" : "&lt;number&gt;", optional : true  },
+        "dl_src" : { "type" : "&lt;number&gt;", optional : true  },
+        "dl_dst" : { "type" : "&lt;number&gt;", optional : true  },
+        "dl_type" : { "type" : "&lt;number&gt;", optional : true  },
+        "nw_src" : { "type" : "&lt;number&gt;", optional : true  },
+        "nw_dst" : { "type" : "&lt;number&gt;", optional : true  },
+        "nw_proto" : { "type" : "&lt;number&gt;", optional : true  },
+        "nw_tos" : { "type" : "&lt;number&gt;", optional : true  },
+        "tp_src" : { "type" : "&lt;number&gt;", optional : true  },
+        "tp_dst" : { "type" : "&lt;number&gt;", optional : true  },
+        "wildcards" : { "type" : "&lt;number&gt;" },
+        "actions" : { "type" : "array",
+                      "items" : { "type" : "object",
+                                  "items" : {
+                                    "slicename" : { "type" : "number"},
+                                    "permission" : { "type" : "number"}
+                                  }
+                                }
+                    }            
+     }
+}
+"id" : &lt;id&gt;}
+		
+ 
+  
+
+		{"jsonrpc" : "2.0", "result" : { 
+ "id" : { "type" : "number"} 
+}, "error" : &lt;errorobj&gt; , "id" : &lt;id&gt; }
+		
+
+
+
+
+
+Errors
+
+
+
+ code 
+ message 
+ meaning 
+
+
+ -1 
+ Permission denied 
+ Access was denied to FlowVisor. 
+
+
+ -2 
+ Database error 
+ The internal db was not available. 
+
+
+ -4 
+ Unknown slice 
+ The given slice name was not found. 
+
+
+ -8 
+ Denied Permission 
+ Cannot apply the given permission to the slice. 
+
+
+ -1024 
+ Unknown Error 
+ An unknown error occurred. 
+
+
+
+
+
+getDatapaths
+
+
+
+ Request 
+ Response 
+
+
+
+
+		{"jsonrpc" : "2.0",  "method" : "getDatapaths",  "id" : &lt;id&gt;}
+		
+ 
+  
+
+		{"jsonrpc" : "2.0", 
+"result" : { 
+   "type" : "array", uniqueItems : true, 
+   "items" : [ "&lt;number&gt;",  "&lt;number&gt;", ... ], 
+}
+"error" : &lt;errorobj&gt; , "id" : &lt;id&gt; 
+}
+		
+
+
+
+
+
+Errors
+
+
+
+ code 
+ message 
+ meaning 
+
+
+ -1 
+ Permission denied 
+ Access was denied to FlowVisor. 
+
+
+ -2 
+ Database error 
+ The internal db was not available. 
+
+
+ -1024 
+ Unknown Error 
+ An unknown error occurred. 
+
+
+
+
+
+getDatapathInfo
+
+
+
+ Request 
+ Response 
+
+
+
+
+		{"jsonrpc" : "2.0",  "method" : "getDatapathInfo", params :  { 
+   "dpid" : { "type" : "&lt;number&gt;", "type" : "&lt;string&gt;" }
+}
+"id" : &lt;id&gt;}
+		
+ 
+  
+
+		{"jsonrpc" : "2.0", "result" : { 
+ "type" : "object",
+ "items" : {
+    "dpid" : { "type" : "&lt;number&gt;" } ,
+    "num_buffers" : { "type" : "&lt;number&gt;" },
+    "capabilities" : { "type" : "&lt;number&gt;" },
+    "actions" : { "type" : "&lt;number&gt;" },
+    "ports" : { "type" : "array"
+                "items" : [ { "type" : "object", 
+                              "items" : { "port_no" : { "type" : "&lt;number&gt;" },
+                                          "hw_addr" : { "type" : "&lt;number&gt;" },
+                                          "name" : { "type" : "&lt;string&gt;" },
+                                          "config" : { "type" : "&lt;number&gt;" },
+                                          "state" : { "type" : "&lt;number&gt;" },
+                                          "curr" : { "type" : "&lt;number&gt;" },
+                                          "advertised" : { "type" : "&lt;number&gt;" },
+                                          "supported" : { "type" : "&lt;number&gt;" },
+                                          "peer" : { "type" : "&lt;number&gt;" }
+                                        }
+                             }
+                           ]
+              } 
+}, "error" : &lt;errorobj&gt; , "id" : &lt;id&gt; }
+		
+
+
+
+
+
+Errors
+
+
+
+ code 
+ message 
+ meaning 
+
+
+ -1 
+ Permission denied 
+ Access was denied to FlowVisor. 
+
+
+ -2 
+ Database error 
+ The internal db was not available. 
+
+
+ -4 
+ Unknown datapath 
+ The given datapath name was not found. 
+
+
+ -1024 
+ Unknown Error 
+ An unknown error occurred. 
+
+
+
+
+
+getLinks
+
+
+
+ Request 
+ Response 
+
+
+
+
+		{"jsonrpc" : "2.0",  "method" : "getLinks", "id" : &lt;id&gt;}
+		
+ 
+  
+
+		{"jsonrpc" : "2.0", "result" : { 
+ "type" : "array",
+ "items" : [ "type" : "object"
+             "items" : { "src_dpid" : { "type" : "&lt;number&gt;" },
+                         "dst_dpid" : { "type" : "&lt;number&gt;" },
+                         "src_port" : { "type" : "&lt;number&gt;" },
+                         "dst_port" : { "type" : "&lt;number&gt;" }
+                       }
+           ]
+ }
+}, "error" : &lt;errorobj&gt; , "id" : &lt;id&gt; }
+		
+
+
+
+
+
+Errors
+
+
+
+ code 
+ message 
+ meaning 
+
+
+ -1 
+ Permission denied 
+ Access was denied to FlowVisor. 
+
+
+ -2 
+ Database error 
+ The internal db was not available. 
+
+
+ -1024 
+ Unknown Error 
+ An unknown error occurred. 
+
+
+                    
+
+                    
+                                                        
+                        
+                            Comments:
+                        
+
+                        
+                                                        
+                                
+                                    
+                                    Hi I have a question. What is the &quot;id&quot; field accompanied in each RPC for? i.e. What is it supposed to identify?Thanks. 
+                                    
+                                        
+                                        Posted by tlin at Aug 18, 2012 21:19
+                                    
+                                
+                            
+                                                        
+                                
+                                    
+                                    Hi Lin, This document is a proposal and will probably change before it is actually implemented. The id is used to identify the transaction and therefore allow multiple threads to process request more easily. 
+                                    
+                                        
+                                        Posted by alshabib at Aug 21, 2012 05:56
+                                    
+                                
+                            
+                                                    
+                    
+                                      
+                              
+            
+                Document generated by Confluence on Sep 28, 2012 13:50
+            
+             
+
