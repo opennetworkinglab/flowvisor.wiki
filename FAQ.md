@@ -1,9 +1,21 @@
-
 # FAQ
-                    
-1.	How does FlowVisor slice ARP?
- The way the flowvisor handles arps is that it takes an arp request &quot;who has $ip? tell $mac&quot; and sends that to the slice that has flowspace for nw_dst=$ip.
 
-2.	Why does my controller get errors when it tries to flood an ARP?
- If your controller sends a flowmod without Layer 3 information, FV gives you an error, because if it installed that flowmod, the switch would match all ARPs. If your controller's flowmod includes L3 information, FV will pass along the flowmod as you expect. The NOX pyswitch controller, in particular, is known not to do this, and thus won't work with FlowVisor's ARP slicing.
+1. **How does FlowVisor slice ARP?**
 
+   The way the flowvisor handles arps is that it takes an arp request &quot;who has $ip? tell $mac&quot; and sends that to the slice that has flowspace for nw_dst=$ip.
+
+2. **Why does my controller get errors when it tries to flood an ARP?**
+
+   If your controller sends a flowmod without Layer 3 information, FV gives you an error, because if it installed that flowmod, the switch would match all ARPs. If your controller's flowmod includes L3 information, FV will pass along the flowmod as you expect. The NOX pyswitch controller, in particular, is known not to do this, and thus won't work with FlowVisor's ARP slicing.
+
+3. **When I start FV, I don't get any errors on the terminal, but it doesn't start up.**
+
+   Check /var/log/flowvisor/flowvisor-stderr.log, which is where FV logs startup errors (until it comes up enough to start using syslog).
+
+4. **Why am I getting a null pointer exception when I start FV?**
+
+   One possibility is if FV died badly, and left the database with a stale lock file. If you're 100% sure that FV isn't running, check in /usr/local/share/db; if you see a db.lck or dbex.lck file, you can safely remove this (but ONLY if FV is really NOT running).
+
+5. **Why am I getting a "java.lang.Error: Failed to create temporary file for jnidispatch library: java.i" error when I start FV?**
+
+   This can happen if /tmp/jna is owned by a user other than 'flowvisor' (typically root). If the directory is empty, it should be safe to remove it.
