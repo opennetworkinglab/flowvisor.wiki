@@ -15,7 +15,7 @@ First obtain the repository public key:
 
 `$ wget http://updates.onlab.us/debian/onlab-repo.gpg`
 
-`$ sudo apt-get add onlab-repo.gpg`
+`$ sudo apt-key add onlab-repo.gpg`
 
 Then, update your apt database:
 
