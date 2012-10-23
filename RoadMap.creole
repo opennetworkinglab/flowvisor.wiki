@@ -16,7 +16,7 @@ Here is a list of stable, unstable, and stable verions of FlowVisor. On top of t
     ** FLOWVISOR-34   new passwd prompt gets NPE if non-terminal
     ** FLOWVISOR-181  "fvctl changePasswd" doesn't change password
 
-** Staging - FlowVisor 0.10.0rc2 - Released 10/17/2012
+* Staging - FlowVisor 0.10.0rc2 - Released 10/17/2012
     ** Per slice per dpid tcam usage limiter.
 
 = Upcoming Versions
