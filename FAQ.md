@@ -20,7 +20,7 @@
 
    This can happen if /tmp/jna is owned by a user other than 'flowvisor' (typically root). If the directory is empty, it should be safe to remove it.
 
-6. ** Can I run flowvisor as root or another user?**
+6. **Can I run flowvisor as root or another user?**
 
   [[True through flowvisor 0.8.5]] The flowvisor startup script (default: /etc/init.d/flowvisor) sets a variable FV_USER=flowvisor.  The flowvisor program expects this user to exist AND be in the sudoers file.  (default: /etc/sudoers)
 
