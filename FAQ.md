@@ -23,3 +23,16 @@
 6. ** Can I run flowvisor as root or another user?**
 
   [[True through flowvisor 0.8.5]] The flowvisor startup script (default: /etc/init.d/flowvisor) sets a variable FV_USER=flowvisor.  The flowvisor program expects this user to exist AND be in the sudoers file.  (default: /etc/sudoers)
+
+7. **How do I backup my FlowVisor config and (re)load it?**
+  You can dump the flowvisor config at any time from a running config by running (this is the recommended approach): 
+
+    `$ fvctl dumpConfig config.json`. 
+
+    Alternatively, you can simply backup the internal database by copying it:
+    
+    `$ cp <path_to_db>/FlowVisorDB <safe_backup_place>`
+
+    To reload flowvisor, you an either:
+
+    `$ fvconfig load config.json` or copy the database back to its installed location. 
