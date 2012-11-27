@@ -4,24 +4,33 @@ Here is a list of stable, unstable, and stable verions of FlowVisor. On top of t
 
 = Current Versions 
 
-* Stable - FlowVisor 0.8.6-1 - Released 10/17/2012
-    ** FLOWVISOR-43   FlowVisor 0.6.x package improvements
-    ** FLOWVISOR-90   Nightly build packages in unstable apt repo
-    ** FLOWVISOR-125  /etc/init.d/flowvisor variable instantiation (?) problems in 0.8.1
-    ** FLOWVISOR-136  Path and naming mismatches between FlowVisor package and documentation
-    ** FLOWVISOR-137  Missing instructions for package install
-    ** FLOWVISOR-140  Add /etc/init.d/flowvisor status
-    ** FLOWVISOR-149  Create package installation user if it doesn't exist
-    ** FLOWVISOR-30   make "port alread bound" fatal error clearer to the user
-    ** FLOWVISOR-34   new passwd prompt gets NPE if non-terminal
-    ** FLOWVISOR-181  "fvctl changePasswd" doesn't change password
+* Stable - FlowVisor 0.8.13 - Released 11/15/2012
+    ** FLOWVISOR-98    Need to quote variables in /usr/sbin/flowvisor
+    ** FLOWVISOR-95    FV DB is destroyed when the package is removed
+    ** FLOWVISOR-93    Don't remove 'flowvisor' user and group
+    ** FLOWVISOR-90    Flowvisor crashed
 
 * Staging - FlowVisor 0.10.0rc2 - Released 10/17/2012
     ** Per slice per dpid tcam usage limiter.
 
 = Upcoming Versions
 
-* Stable - FlowVisor 0.10.0 - Planned Released Date 11/30/2012
-    ** Per slice per dpid tcam usage limiter
-    ** [[FLOWVISOR-32|https://github.com/OPENNETWORKINGLAB/flowvisor/issues/32]] - Assign queue to slice 
-    ** [[FLOWVISOR-26|https://github.com/OPENNETWORKINGLAB/flowvisor/issues/26]] - PortStatus messages for added ports.
+* Stable - [[FlowVisor 0.10.0 | https://github.com/OPENNETWORKINGLAB/flowvisor/issues?milestone=1&state=open]] - Planned Released Date 11/30/2012
+    ** FLOWVISOR-32  Assign queue to slice
+    ** FLOWVISOR-111 Per slice per dpid slice tcam usage limits
+    ** FLOWVISOR-40  add QoS queue rewriting
+    ** FLOWVISOR-51  implement isolation for all of_actions (include set_dl_dst)
+    ** FLOWVISOR-86  Flowvisor causes spurious bufferid errors due to flowmod expansion
+    ** FLOWVISOR-87  changeFlowSpace is very slow
+    ** FLOWVISOR-108 Change 'version' config variable
+    ** FLOWVISOR-82  fvconfig chpasswd doesn't work
+    ** FLOWVISOR-81  FV 0.8.6-1 package still creates /usr/etc
+    ** FLOWVISOR-73  implement isolation for all actions
+    ** FLOWVISOR-50  make "port alread bound" fatal error clearer to the user
+    ** FLOWVISOR-29  Don't ship a default configuration
+    ** FLOWVISOR-26  flowvisor should send PortStatus messages when the port part of a slice's flowspace changes
+    ** FLOWVISOR-14  when expanding flowmods, only copy bufferid to first flowmod
+    ** FLOWVISOR-123 Implement db structure update on FV startup
+
+* Stable - [[FlowVisor 1.0.0 | https://github.com/OPENNETWORKINGLAB/flowvisor/issues?milestone=2&state=open]] - Planned Released Date 2/28/2012
+    ** New JSON API amongst others see [[FlowVisor 1.0.0 | https://github.com/OPENNETWORKINGLAB/flowvisor/issues?milestone=2&state=open]] for complete list.
