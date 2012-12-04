@@ -4,7 +4,7 @@ Here is a list of stable, unstable, and stable verions of FlowVisor. On top of t
 
 = Current Versions 
 
-* Staging - [[FlowVisor 0.10.0 | https://github.com/OPENNETWORKINGLAB/flowvisor/issues?milestone=1&state=open]] - Planned Released Date 11/30/2012
+* Staging - [[FlowVisor 0.10.0 | https://github.com/OPENNETWORKINGLAB/flowvisor/issues?milestone=1&state=open]] - Released Date 11/30/2012
     ** FLOWVISOR-32  Assign queue to slice
     ** FLOWVISOR-111 Per slice per dpid slice tcam usage limits
     ** FLOWVISOR-40  add QoS queue rewriting
