@@ -4,18 +4,7 @@ Here is a list of stable, unstable, and stable verions of FlowVisor. On top of t
 
 = Current Versions 
 
-* Stable - FlowVisor 0.8.13 - Released 11/15/2012
-    ** FLOWVISOR-98    Need to quote variables in /usr/sbin/flowvisor
-    ** FLOWVISOR-95    FV DB is destroyed when the package is removed
-    ** FLOWVISOR-93    Don't remove 'flowvisor' user and group
-    ** FLOWVISOR-90    Flowvisor crashed
-
-* Staging - FlowVisor 0.10.0rc2 - Released 10/17/2012
-    ** Per slice per dpid tcam usage limiter.
-
-= Upcoming Versions
-
-* Stable - [[FlowVisor 0.10.0 | https://github.com/OPENNETWORKINGLAB/flowvisor/issues?milestone=1&state=open]] - Planned Released Date 11/30/2012
+* Staging - [[FlowVisor 0.10.0 | https://github.com/OPENNETWORKINGLAB/flowvisor/issues?milestone=1&state=open]] - Planned Released Date 11/30/2012
     ** FLOWVISOR-32  Assign queue to slice
     ** FLOWVISOR-111 Per slice per dpid slice tcam usage limits
     ** FLOWVISOR-40  add QoS queue rewriting
@@ -31,6 +20,14 @@ Here is a list of stable, unstable, and stable verions of FlowVisor. On top of t
     ** FLOWVISOR-26  flowvisor should send PortStatus messages when the port part of a slice's flowspace changes
     ** FLOWVISOR-14  when expanding flowmods, only copy bufferid to first flowmod
     ** FLOWVISOR-123 Implement db structure update on FV startup
+
+* Stable - FlowVisor 0.8.13 - Released 11/15/2012
+    ** FLOWVISOR-98    Need to quote variables in /usr/sbin/flowvisor
+    ** FLOWVISOR-95    FV DB is destroyed when the package is removed
+    ** FLOWVISOR-93    Don't remove 'flowvisor' user and group
+    ** FLOWVISOR-90    Flowvisor crashed
+
+= Upcoming Versions
 
 * Stable - [[FlowVisor 1.0.0 | https://github.com/OPENNETWORKINGLAB/flowvisor/issues?milestone=2&state=open]] - Planned Released Date 2/28/2012
     ** New JSON API amongst others see [[FlowVisor 1.0.0 | https://github.com/OPENNETWORKINGLAB/flowvisor/issues?milestone=2&state=open]] for complete list.
