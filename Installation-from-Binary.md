@@ -40,6 +40,12 @@ or
 `$ sudo /etc/init.d/flowvisor start`
 (runs FlowVisor as user flowvisor)
 
+### Upgrading FlowVisor
+
+When upgrading, FlowVisor may update the structure of its internal database. Therefore it is important to save the configuration file after an upgrade, by running:
+
+`fvctl dumpConfig config.json`
+
 ### Note
 
 All configuration changes are done in the db in place during the execution. If you would like to dump the contents of the db, run:
