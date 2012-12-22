@@ -21,11 +21,13 @@ Here is a list of stable, unstable, and stable verions of FlowVisor. On top of t
     ** FLOWVISOR-14  when expanding flowmods, only copy bufferid to first flowmod
     ** FLOWVISOR-123 Implement db structure update on FV startup
 
-* Stable - FlowVisor 0.8.13 - Released 11/15/2012
+* Stable - FlowVisor 0.8.17 - Released 13/22/2012
     ** FLOWVISOR-98    Need to quote variables in /usr/sbin/flowvisor
     ** FLOWVISOR-95    FV DB is destroyed when the package is removed
     ** FLOWVISOR-93    Don't remove 'flowvisor' user and group
     ** FLOWVISOR-90    Flowvisor crashed
+    ** resolved race condition
+    ** Fixed up dumpConfig call
 
 = Upcoming Versions
 
