@@ -203,7 +203,7 @@ None
    "slice-action" :
    { 
       "slice-name" : <name> ", 
-      "permission" : <permission-value> 
+      "permission" : <perm-value> 
    } OPTIONAL
  }
 ]
