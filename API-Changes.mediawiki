@@ -27,8 +27,10 @@ We are introducing two APIs with the JSON RPC API. The first will be used to con
  "controller-url" : <pseudo-url>, 
  "admin-contact" : <email>, 
  "password" : <password>, 
- "drop-policy" : "exact~|rule", OPTIONAL DEFAULT "exact" 
- "recv_lldp" : <boolean> OPTIONAL DEFAULT false
+ "drop-policy" : "exact~|rule", 
+          OPTIONAL DEFAULT "exact" 
+ "recv_lldp" : <boolean> 
+          OPTIONAL DEFAULT false
 } 
 </pre>
 | 
@@ -59,10 +61,14 @@ None
 <pre>
 {
  "slice-name" : <name>,
- "controller-host" : <hostname>, OPTIONAL
- "controller-port" : <port-number>, OPTIONAL
- "drop-policy" : "exact~|rule", OPTIONAL
- "recv-lldp" : <boolean>, OPTIONAL
+ "controller-host" : <hostname>, 
+        OPTIONAL
+ "controller-port" : <port-number>,
+        OPTIONAL
+ "drop-policy" : "exact~|rule", 
+        OPTIONAL
+ "recv-lldp" : <boolean>, 
+        OPTIONAL
 }
 </pre>
 |
@@ -79,7 +85,8 @@ None
 <pre>
 {
  "slice-name" : <name>,
- "preserve-flowspace" : <boolean> OPTIONAL DEFAULT false
+ "preserve-flowspace" : <boolean> 
+         OPTIONAL DEFAULT false
 }
 </pre>
 |
@@ -187,9 +194,12 @@ None
 [
  { 
    "id" : <flowspace-id>
-   "dpid" : <dpid>, OPTIONAL
-   "priority" : <number>, OPTIONAL
-   "match" : <match-struct>, OPTIONAL
+   "dpid" : <dpid>, 
+           OPTIONAL
+   "priority" : <number>, 
+           OPTIONAL
+   "match" : <match-struct>, 
+           OPTIONAL
    "slice-action" :
    { 
       "slice-name" : <name> ", 
@@ -258,10 +268,14 @@ None
 |
 <pre>
 {
- "log-level" : <loglevel>, OPTIONAL DEFAULT "WARN"
- "track-flows" : <boolean>, OPTIONAL DEFAULT false
- "stats-desc" : <boolean>, OPTIONAL DEFAULT false
- "enable-topology-controller" : <boolean> OPTIONAL DEFAULT false
+ "log-level" : <loglevel>, 
+    OPTIONAL DEFAULT "WARN"
+ "track-flows" : <boolean>, 
+    OPTIONAL DEFAULT false
+ "stats-desc" : <boolean>, 
+    OPTIONAL DEFAULT false
+ "enable-topology-controller" : <boolean> 
+    OPTIONAL DEFAULT false
 }
 </pre>
 |
