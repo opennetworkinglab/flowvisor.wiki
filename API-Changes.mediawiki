@@ -1,0 +1,333 @@
+'''DOCUMENT IN CONSTRUCTION'''
+
+= API Changes =
+
+We are transitioning the API to JSON from XMLRPC. The API syntax may change in some areas and therefore this document is intended to details these changes. These changes will be introduced as of FlowVisor 1.0.
+
+The XMLRPC API will remain as is but in a deprecated state, eventually it will be removed. So FlowVisor users are advised to transition any of their dependencies on the API to the JSON interface.
+
+We are introducing two APIs with the JSON RPC API. The first will be used to configure the FlowVisor while the other one will be used to obtain monitoring information.  
+
+= JSON-RPC API =
+
+== Configuration API ==
+
+{|
+!Command Name 
+!Input 
+!Output 
+|- 
+| 
+[POST]
+:add-slice 
+|
+<pre>
+{ 
+ "slice-name" : <name>, 
+ "controller-url" : <pseudo-url>, 
+ "admin-contact" : <email>, 
+ "password" : <password>, 
+ "drop-policy" : "exact~|rule", OPTIONAL DEFAULT "exact" 
+ "recv_lldp" : <boolean> OPTIONAL DEFAULT false
+} 
+</pre>
+| 
+<pre>
+{ 
+ "return-status" : <status-code>  
+} 
+</pre>
+|-
+|
+[GET] 
+:list-slices
+|
+<pre>
+None
+</pre>
+|
+<pre>
+[ 
+ <slice-names>
+]
+</pre>
+|-
+|
+[POST] 
+:update-slice
+|
+<pre>
+{
+ "slice-name" : <name>,
+ "controller-host" : <hostname>, OPTIONAL
+ "controller-port" : <port-number>, OPTIONAL
+ "drop-policy" : "exact~|rule", OPTIONAL
+ "recv-lldp" : <boolean>, OPTIONAL
+}
+</pre>
+|
+<pre>
+{ 
+ "return-status" : <status-code>
+}
+</pre>
+|-
+|
+[POST]
+:remove-slice
+|
+<pre>
+{
+ "slice-name" : <name>,
+ "preserve-flowspace" : <boolean> OPTIONAL DEFAULT false
+}
+</pre>
+|
+<pre>
+{ 
+ "return-status" : <status-code>
+}
+</pre>
+|-
+|
+[POST]
+:update-slice-password 
+|
+<pre>
+{ 
+ "slice-name" : <name>, 
+ "password" : <password> 
+}
+</pre>
+|
+<pre>
+{ 
+ "return-status" : <status-code>
+}
+</pre>
+|-
+|
+[POST]
+:update-admin-password
+|
+<pre>
+{
+ "password" : <password>
+}
+</pre>
+|
+<pre>
+{ 
+ "return-status" : <status-code>
+}
+</pre>
+|-
+|
+[GET, POST]
+:list-flowspace
+|
+<pre>
+{
+"slice-name" : <name> OPTIONAL 
+}
+</pre>
+|
+<pre>
+[
+ <flowspace-entries>
+]
+</pre>
+|-
+|
+[POST]
+:remove-flowspace
+|
+<pre>
+[
+ <flowspace-id>
+]
+</pre>
+|
+<pre>
+{ 
+ "return-status" : <status-code>
+}
+</pre>
+|-
+|
+[POST]
+:add-flowspace
+|
+<pre>
+[
+ { 
+   "dpid" : <dpid>,
+   "priority" : <number>, 
+   "match" : <match-struct>, 
+   "slice-action" : 
+   { 
+      "slice-name" : <name> ", 
+      "permission" : <permission-value> 
+   }
+ }
+]
+</pre>
+|
+<pre>
+{ 
+ "return-status" : <status-code>
+}
+</pre> 
+|-
+|
+[POST]
+:update-flowspace
+|
+<pre>
+[
+ { 
+   "id" : <flowspace-id>
+   "dpid" : <dpid>, OPTIONAL
+   "priority" : <number>, OPTIONAL
+   "match" : <match-struct>, OPTIONAL
+   "slice-action" :
+   { 
+      "slice-name" : <name> ", 
+      "permission" : <permission-value> 
+   } OPTIONAL
+ }
+]
+</pre>
+|
+<pre>
+{ 
+ "return-status" : <status-code>
+}
+</pre> 
+|-
+|
+[GET]
+:get-version
+|
+<pre>
+None
+</pre>
+|
+<pre>
+{ 
+ version : <version>
+}
+</pre>
+|-
+|
+[POST] 
+:set-flood-permission
+|
+<pre>
+{
+ "slice-name" : <name>,
+ "dpid" : <dpid> OPTIONAL
+}
+</pre>
+|
+<pre>
+{ 
+ "return-status" : <status-code>
+}
+</pre>
+|-
+|
+[POST, GET] 
+:get-flood-permission
+|
+<pre>
+{
+ "dpid" : <dpid> OPTIONAL
+}
+</pre>
+|
+<pre>
+{ 
+ "flood-permission-slice" : <name>
+}
+</pre>
+|-
+|
+[POST] 
+:set-config
+|
+<pre>
+{
+ "log-level" : <loglevel>, OPTIONAL DEFAULT "WARN"
+ "track-flows" : <boolean>, OPTIONAL DEFAULT false
+ "stats-desc" : <boolean>, OPTIONAL DEFAULT false
+ "enable-topology-controller" : <boolean> OPTIONAL DEFAULT false
+}
+</pre>
+|
+<pre>
+{ 
+ "return-status" : <status-code>
+}
+</pre>
+|-
+|
+[GET] 
+:get-config
+|
+<pre>
+None
+</pre>
+|
+<pre>
+{
+ "log-level" : <loglevel>,
+ "track-flows" : <boolean>, 
+ "stats-desc" : <boolean>, 
+ "enable-topology-controller" : <boolean> 
+}
+</pre>
+|}
+
+== Monitoring API ==
+
+'''Coming soon'''
+<!--
+=== Basic Notation
+
+The descriptions below use the following shorthand notations for JSON
+values.  Additional notation is presented later.
+
+<string>
+
+A JSON string.
+
+<id>
+
+A JSON string matching [a-zA-Z_][a-zA-Z0-9_]*.
+
+<boolean>
+
+A JSON true or false value.
+
+<number>
+
+A JSON number.
+
+<integer>
+
+A JSON number with an integer value, within a certain range
+    (currently -2**63...+2**63-1).
+
+<method>
+
+A method from the table given above
+
+<args>
+
+An object of key/value JSON types that serve as arguments to a method.
+
+<result>
+
+Any valid combination of JSON types.-->
+
