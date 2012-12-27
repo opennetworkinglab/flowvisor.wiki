@@ -174,7 +174,7 @@ None
    "slice-action" : 
    { 
       "slice-name" : <name> ", 
-      "permission" : <permission-value> 
+      "permission" : <perm-value> 
    }
  }
 ]
@@ -274,7 +274,7 @@ None
     OPTIONAL DEFAULT false
  "stats-desc" : <boolean>, 
     OPTIONAL DEFAULT false
- "enable-topology-controller" : <boolean> 
+ "enable-topo-ctrl" : <boolean> 
     OPTIONAL DEFAULT false
 }
 </pre>
@@ -298,7 +298,7 @@ None
  "log-level" : <loglevel>,
  "track-flows" : <boolean>, 
  "stats-desc" : <boolean>, 
- "enable-topology-controller" : <boolean> 
+ "enable-topo-ctrl" : <boolean> 
 }
 </pre>
 |}
