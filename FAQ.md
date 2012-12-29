@@ -24,6 +24,8 @@
 
   [[True through flowvisor 0.8.5]] The flowvisor startup script (default: /etc/init.d/flowvisor) sets a variable FV_USER=flowvisor.  The flowvisor program expects this user to exist AND be in the sudoers file.  (default: /etc/sudoers)
 
+  [[As of 0.8.6]] You may start FlowVisor as root (at your own risk) by setting the environment variable FV_RUN_AS_ROOT to 'yes'.
+
 7. **How do I backup my FlowVisor config and (re)load it?**
   You can dump the flowvisor config at any time from a running config by running (this is the recommended approach): 
 
@@ -36,3 +38,12 @@
     To reload flowvisor, you an either:
 
     `$ fvconfig load config.json` or copy the database back to its installed location. 
+
+8. **I updated to 0.10 and I am getting a warning when FlowVisor starts up?**
+
+If the warning is of the form:
+
+`WARN: Table/View 'FSRQUEUE' already exists in Schema 'APP'.`
+
+Then this is normal, FlowVisor is updating the database structure to better serve you ;).
+
