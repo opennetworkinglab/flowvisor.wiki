@@ -130,7 +130,7 @@ None
 </pre>
 |-
 |
-[GET, POST]
+[GET,POST]
 :list-flowspace
 |
 <pre>
@@ -247,7 +247,7 @@ None
 </pre>
 |-
 |
-[POST, GET] 
+[POST,GET] 
 :get-flood-permission
 |
 <pre>
@@ -305,43 +305,152 @@ None
 
 == Monitoring API ==
 
-'''Coming soon'''
-<!--
-=== Basic Notation
+{|
+!Command Name 
+!Input 
+!Output 
+|-
+|
+[POST]
+:list-slice-info
+|
+<pre>
+{
+ "slice-name" : <name>
+}
+</pre>
+|
+<pre>
+{ 
+ "slice-name" : <name>,
+ "controller-url" : <pseudo-url>, 
+ "admin-contact" : <email>, 
+ "drop-policy" : "exact~|rule",
+ "recv-lldp" : <boolean> 
+}
+</pre>
+|-
+|
+[GET]
+:list-datapaths
+|
+<pre>
+None
+</pre>
+|
+<pre>
+[
+  <dpid>
+]
+</pre>
+|-
+|
+[GET]
+:list-links
+|
+<pre>
+None
+</pre>
+|
+<pre>
+[
+  {
+    "src-dpid" : <dpid>,
+    "src-port" : <port-no>,
+    "dst-dpid" : <dpid>,
+    "dst-port" : <port-no>
+  }
+]
+</pre>
+|-
+|
+[POST]
+:list-datapath-info
+|
+<pre>
+{
+  "dpid" : <dpid>
+}
+</pre>
+|
+<pre>
+{
+  "num-ports" : <number>,
+  "port-list" : [ <port-no> ],
+  "port-names" : [ <port-names> ],
+  "connection" : <connection-id>
+}
+</pre>
+|-
+|
+[POST]
+:list-slice-stats
+|
+<pre>
+{
+  "slice-name" : <name>
+}
+</pre>
+|
+<pre>
+{
+  "tx" : [
+           {
+             "msg-type" : <string>,
+             "count" : <number>
+           }
+         ],
+  "rx" : [
+           {
+             "msg-type" : <string>,
+             "count" : <number>
+           }
+         ],
+  "drop" : [
+           {
+             "msg-type" : <string>,
+             "count" : <number>
+           }
+         ]
+}
+</pre>
+|-
+|
+[POST]
+:list-datapath-stats
+|
+<pre>
+{
+  "dpid" : <dpid>
+}
+</pre>
+|
+<pre>
+{
+  "tx" : [
+           {
+             "msg-type" : <string>,
+             "count" : <number>
+           }
+         ],
+  "rx" : [
+           {
+             "msg-type" : <string>,
+             "count" : <number>
+           }
+         ],
+  "drop" : [
+           {
+             "msg-type" : <string>,
+             "count" : <number>
+           }
+         ]
+}
+</pre>
+|}
 
-The descriptions below use the following shorthand notations for JSON
-values.  Additional notation is presented later.
+API for obtaining OpenFlow stats and registering topology callback events will be added soon.
 
-<string>
 
-A JSON string.
 
-<id>
-
-A JSON string matching [a-zA-Z_][a-zA-Z0-9_]*.
-
-<boolean>
-
-A JSON true or false value.
-
-<number>
-
-A JSON number.
-
-<integer>
-
-A JSON number with an integer value, within a certain range
-    (currently -2**63...+2**63-1).
-
-<method>
-
-A method from the table given above
-
-<args>
-
-An object of key/value JSON types that serve as arguments to a method.
-
-<result>
-
-Any valid combination of JSON types.-->
 
