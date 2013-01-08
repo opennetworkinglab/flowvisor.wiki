@@ -65,7 +65,8 @@ None
         OPTIONAL
  "controller-port" : <port-number>,
         OPTIONAL
- "drop-policy" : "exact~|rule", 
+ "admin-contact" : <email>,
+ "drop-policy" : "exact|rule", 
         OPTIONAL
  "recv-lldp" : <boolean>, 
         OPTIONAL
@@ -181,9 +182,19 @@ None
 </pre>
 |
 <pre>
-{ 
- "return-status" : <status-code>
-}
+[
+ { 
+   "id" : <id>,
+   "dpid" : <dpid>,
+   "priority" : <number>, 
+   "match" : <match-struct>, 
+   "slice-action" : 
+   { 
+      "slice-name" : <name> ", 
+      "permission" : <perm-value> 
+   }
+ }
+]
 </pre> 
 |-
 |
@@ -447,9 +458,58 @@ None
          ]
 }
 </pre>
+|-
+|
+[GET]
+:list-fv-health
+|
+<pre>
+None
+</pre>
+|
+<pre>
+{
+  "average-delay" : <millisec-delay>,
+  "instant-delay" : <millisec-delay>, 
+  "active-db-sessions" : <number>,
+  "active-config-threads" : <number>
+}
+</pre>
+|-
+|
+[POST]
+:list-slice-health
+|
+<pre>
+{
+  "slice-name" : <name>
+}
+</pre>
+|
+<pre>
+{
+  "is-connected" : <boolean>,
+  "connect-drop-count" : <number>, 
+  "fs-entries" : <number>,
+  "connected-dpids" : [ <dpid> ]
+}
+</pre>
+|-
+|
+[GET,POST]
+:list-stats
+|
+<pre>
+{
+  "slice-name" : <name> OPTIONAL
+}
+</pre>
+|
+<pre>
+(SLICED) FLOWTABLESTATS
+</pre>
 |}
 
 API for obtaining OpenFlow stats and registering topology callback events will be added soon.
-
 
 
