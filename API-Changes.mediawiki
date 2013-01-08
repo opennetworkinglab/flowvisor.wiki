@@ -12,7 +12,7 @@ We are introducing two APIs with the JSON RPC API. The first will be used to con
 
 == Configuration API ==
 
-{|
+{|style="width: 60%"
 !Command Name 
 !Input 
 !Output 
@@ -450,7 +450,6 @@ None
 |}
 
 API for obtaining OpenFlow stats and registering topology callback events will be added soon.
-
 
 
 
