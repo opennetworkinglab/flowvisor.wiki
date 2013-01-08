@@ -27,7 +27,7 @@ We are introducing two APIs with the JSON RPC API. The first will be used to con
  "controller-url" : <pseudo-url>, 
  "admin-contact" : <email>, 
  "password" : <password>, 
- "drop-policy" : "exact~|rule", 
+ "drop-policy" : "exact|rule", 
           OPTIONAL DEFAULT "exact" 
  "recv_lldp" : <boolean> 
           OPTIONAL DEFAULT false
@@ -242,45 +242,33 @@ None
 |-
 |
 [POST] 
-:set-flood-permission
-|
-<pre>
-{
- "slice-name" : <name>,
- "dpid" : <dpid> OPTIONAL
-}
-</pre>
-|
-<pre>
-{ 
- "return-status" : <status-code>
-}
-</pre>
-|-
-|
-[POST,GET] 
-:get-flood-permission
-|
-<pre>
-{
- "dpid" : <dpid> OPTIONAL
-}
-</pre>
-|
-<pre>
-{ 
- "flood-permission-slice" : <name>
-}
-</pre>
-|-
-|
-[POST] 
 :set-config
 |
 <pre>
+# Default values here represent
+# values at FV initialisation
+# and not the default values 
+# if parameters are omitted.
+# -1 == no limit
 {
- "log-level" : <loglevel>, 
-    OPTIONAL DEFAULT "WARN"
+ "flood-perm" : 
+  {
+   "slice-name" : <name>,
+   "dpid" : <dpid> OPTIONAL
+  },
+    OPTIONAL DEFAULT NONE
+ "flowmod-limit" :
+  {
+   "slice-name" : <name>,
+   "dpid" : <dpid> OPTIONAL
+  },
+    OPTIONAL DEFAULT -1
+ "rate-limit" : 
+  {
+   "slice-name" : <name>,
+   "rate" : <msgs-per-sec>
+  },
+    OPTIONAL DEFAULT -1
  "track-flows" : <boolean>, 
     OPTIONAL DEFAULT false
  "stats-desc" : <boolean>, 
@@ -293,24 +281,66 @@ None
 <pre>
 { 
  "return-status" : <status-code>
+}
+</pre>
+|-
+|
+[GET,POST] 
+:get-config
+|
+<pre>
+{
+ "slice-name" : <name>, OPTIONAL
+ "dpid" : <dpid>, OPTIONAL
+}
+</pre>
+|
+<pre>
+# if slice and/or dpid
+# specified then results
+# will only include this
+# slice or dpid, if applicable.
+{
+ "flood-perm" : 
+  [
+   {
+    "slice-name" : <name>,
+    "dpid" : <dpid>
+   }
+  ],
+ "flowmod-limit" : 
+  [
+   {
+    "slice-name" : <name>,
+    "limit" : <number>
+   }
+  ],
+ "rate-limit" : 
+  [
+   {
+    "slice-name" : <name>,
+    "rate" : <msgs-per-sec>
+   }
+  ],
+ "track-flows" : <boolean>, 
+ "stats-desc" : <boolean>, 
+ "enable-topo-ctrl" : <boolean> 
 }
 </pre>
 |-
 |
 [GET] 
-:get-config
-|
-<pre>
-None
-</pre>
+:save-config
 |
 <pre>
 {
- "log-level" : <loglevel>,
- "track-flows" : <boolean>, 
- "stats-desc" : <boolean>, 
- "enable-topo-ctrl" : <boolean> 
+ "configfile" : <string>
 }
+</pre>
+|
+<pre>
+# Saves the config to the specified
+# file
 </pre>
 |}
 
@@ -336,8 +366,10 @@ None
  "slice-name" : <name>,
  "controller-url" : <pseudo-url>, 
  "admin-contact" : <email>, 
- "drop-policy" : "exact~|rule",
- "recv-lldp" : <boolean> 
+ "drop-policy" : "exact|rule",
+ "recv-lldp" : <boolean>,
+ "current-rate" : "msgs-per-sec",
+ "current-flowmod-usage" : <number> 
 }
 </pre>
 |-
@@ -511,5 +543,4 @@ None
 |}
 
 API for obtaining OpenFlow stats and registering topology callback events will be added soon.
-
 
