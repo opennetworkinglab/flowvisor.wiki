@@ -10,6 +10,79 @@ We are introducing two APIs with the JSON RPC API. The first will be used to con
 
 = JSON-RPC API =
 
+The API will be implemented according to the JSON RPC 2.0 Spec found at http://www.jsonrpc.org/specification
+
+Each request will be make with the following wire protocol:
+<pre>
+{
+ "id":<string>,
+ "method":<method-name>,
+ "params":<input>,
+ "jsonrpc":"2.0"
+}
+</pre>
+
+The params field is specified in the input column of the tables below.
+
+Each reply will be make with the following wire protocol:
+<pre>
+{
+ "id":<string>,
+ "result":<output>,
+ "error": {
+            "code" : <error-code>,
+            "msg" : <msg>,
+            "data" : <data>
+          },
+ "jsonrpc":"2.0"
+}
+</pre>
+
+The error field will only be present in case of an error. The result field will only be present in case of success. The result field is specified in the output column of the below tables.
+
+=== Error codes ===
+
+{|
+!code
+!message
+!meaning
+|-
+|
+-32700
+|
+Parse error
+|
+Invalid JSON was received by the server.
+|-
+|
+-32600
+|
+Invalid Request	
+|
+The JSON sent is not a valid Request object.
+|-
+|
+-32601
+|
+Method not found
+|	
+The method does not exist / is not available.
+|-
+|
+-32602
+|
+Invalid params
+|
+Invalid method parameter(s).
+|-
+|
+-32603
+|
+Internal error	
+|
+Internal JSON-RPC error.
+|}
+
 == Configuration API ==
 
 {|style="width: 100%"
@@ -35,15 +108,11 @@ We are introducing two APIs with the JSON RPC API. The first will be used to con
 </pre>
 | 
 <pre>
-{ 
- "code" : <status-code>,
- "msg" : <string>,
- "value" : <boolean>  
-} 
+ <boolean>   
 </pre>
 |-
 |
-[GET] 
+[POST] 
 :list-slices
 |
 <pre>
@@ -51,11 +120,7 @@ None
 </pre>
 |
 <pre>
-{ 
- "code" : <status-code>,
- "msg" : <string>,
- "value" : [ <slice_names> ]  
-} 
+ [ <slice_names> ]   
 </pre>
 |-
 |
@@ -78,11 +143,7 @@ None
 </pre>
 |
 <pre>
-{ 
- "code" : <status-code>,
- "msg" : <string>,
- "value" : <boolean>  
-} 
+  <boolean>  
 </pre>
 |-
 |
@@ -98,11 +159,7 @@ None
 </pre>
 |
 <pre>
-{ 
- "code" : <status-code>,
- "msg" : <string>,
- "value" : <boolean>  
-} 
+  <boolean>  
 </pre>
 |-
 |
@@ -117,11 +174,7 @@ None
 </pre>
 |
 <pre>
-{ 
- "code" : <status-code>,
- "msg" : <string>,
- "value" : <boolean>  
-} 
+  <boolean>  
 </pre>
 |-
 |
@@ -135,15 +188,11 @@ None
 </pre>
 |
 <pre>
-{ 
- "code" : <status-code>,
- "msg" : <string>,
- "value" : <boolean>  
-} 
+  <boolean>  
 </pre>
 |-
 |
-[GET,POST]
+[POST]
 :list-flowspace
 |
 <pre>
@@ -153,11 +202,7 @@ None
 </pre>
 |
 <pre>
-{ 
- "code" : <status-code>,
- "msg" : <string>,
- "value" : [ <flowspace-entries> ]
-} 
+ [ <flowspace-entries> ] 
 </pre>
 |-
 |
@@ -171,11 +216,7 @@ None
 </pre>
 |
 <pre>
-{ 
- "code" : <status-code>,
- "msg" : <string>,
- "value" : <boolean>  
-}
+  <boolean> 
 </pre>
 |-
 |
@@ -198,24 +239,7 @@ None
 </pre>
 |
 <pre>
-{ 
- "code" : <status-code>,
- "msg" : <string>,
- "value" :
- [
-  { 
-   "id" : <id>,
-   "dpid" : <dpid>,
-   "priority" : <number>, 
-   "match" : <match-struct>, 
-   "slice-action" : 
-   { 
-      "slice-name" : <name> ", 
-      "permission" : <perm-value> 
-   }
-  }
- ]
-}
+  [ <generated-ids> ]
 </pre> 
 |-
 |
@@ -242,15 +266,11 @@ None
 </pre>
 |
 <pre>
-{ 
- "code" : <status-code>,
- "msg" : <string>,
- "value" : <boolean>  
-}
+  <boolean> 
 </pre> 
 |-
 |
-[GET]
+[POST]
 :get-version
 |
 <pre>
@@ -258,11 +278,7 @@ None
 </pre>
 |
 <pre>
-{ 
- "code" : <status-code>,
- "msg" : <string>,
- "value" : <version>  
-}
+  <version> 
 </pre>
 |-
 |
@@ -304,15 +320,11 @@ None
 </pre>
 |
 <pre>
-{ 
- "code" : <status-code>,
- "msg" : <string>,
- "value" : <boolean>  
-}
+  <boolean> 
 </pre>
 |-
 |
-[GET,POST] 
+[POST] 
 :get-config
 |
 <pre>
@@ -327,11 +339,7 @@ None
 # specified then results
 # will only include this
 # slice or dpid, if applicable.
-{ 
- "code" : <status-code>,
- "msg" : <string>,
- "value" : 
- {
+{
   "flood-perm" : 
    [
     {
@@ -356,12 +364,11 @@ None
   "track-flows" : <boolean>, 
   "stats-desc" : <boolean>, 
   "enable-topo-ctrl" : <boolean> 
-  }
 }
 </pre>
 |-
 |
-[GET] 
+[POST] 
 :save-config
 |
 <pre>
@@ -373,11 +380,7 @@ None
 <pre>
 # Saves the config to the specified
 # file
-{ 
- "code" : <status-code>,
- "msg" : <string>,
- "value" : <boolean>  
-}
+  <boolean> 
 </pre>
 |}
 
@@ -400,9 +403,6 @@ None
 |
 <pre>
 { 
- "code" : <status-code>,
- "msg" : <string>,
- "value" : { 
   "slice-name" : <name>,
   "controller-url" : <pseudo-url>, 
   "admin-contact" : <email>, 
@@ -410,12 +410,11 @@ None
   "recv-lldp" : <boolean>,
   "current-rate" : "msgs-per-sec",
   "current-flowmod-usage" : <number> 
- }
 }
 </pre>
 |-
 |
-[GET]
+[POST]
 :list-datapaths
 |
 <pre>
@@ -423,18 +422,11 @@ None
 </pre>
 |
 <pre>
-{ 
- "code" : <status-code>,
- "msg" : <string>,
- "value" : 
-  [
-   <dpid>
-  ]
-}
+[ <dpid>  ]
 </pre>
 |-
 |
-[GET]
+[POST]
 :list-links
 |
 <pre>
@@ -442,18 +434,14 @@ None
 </pre>
 |
 <pre>
-{ 
- "code" : <status-code>,
- "msg" : <string>,
- "value" : [
+[
   {
     "src-dpid" : <dpid>,
     "src-port" : <port-no>,
     "dst-dpid" : <dpid>,
     "dst-port" : <port-no>
   }
- ]
-}
+]
 </pre>
 |-
 |
@@ -467,15 +455,11 @@ None
 </pre>
 |
 <pre>
-{ 
- "code" : <status-code>,
- "msg" : <string>,
- "value" : {
+{
   "num-ports" : <number>,
   "port-list" : [ <port-no> ],
   "port-names" : [ <port-names> ],
   "connection" : <connection-id>
- }
 }
 </pre>
 |-
@@ -490,10 +474,7 @@ None
 </pre>
 |
 <pre>
-{ 
- "code" : <status-code>,
- "msg" : <string>,
- "value" : {
+{
   "tx" : [
            {
              "msg-type" : <string>,
@@ -512,7 +493,6 @@ None
              "count" : <number>
            }
          ]
- }
 }
 </pre>
 |-
@@ -527,10 +507,7 @@ None
 </pre>
 |
 <pre>
-{ 
- "code" : <status-code>,
- "msg" : <string>,
- "value" : {
+{
   "tx" : [
            {
              "msg-type" : <string>,
@@ -549,12 +526,11 @@ None
              "count" : <number>
            }
          ]
- }
 }
 </pre>
 |-
 |
-[GET]
+[POST]
 :list-fv-health
 |
 <pre>
@@ -562,15 +538,11 @@ None
 </pre>
 |
 <pre>
-{ 
- "code" : <status-code>,
- "msg" : <string>,
- "value" : {
+{
   "average-delay" : <millisec-delay>,
   "instant-delay" : <millisec-delay>, 
   "active-db-sessions" : <number>,
   "active-config-threads" : <number>
- }
 }
 </pre>
 |-
@@ -585,20 +557,16 @@ None
 </pre>
 |
 <pre>
-{ 
- "code" : <status-code>,
- "msg" : <string>,
- "value" : {
+{
   "is-connected" : <boolean>,
   "connect-drop-count" : <number>, 
   "fs-entries" : <number>,
   "connected-dpids" : [ <dpid> ]
- }
 }
 </pre>
 |-
 |
-[GET,POST]
+[POST]
 :list-stats
 |
 <pre>
@@ -608,11 +576,7 @@ None
 </pre>
 |
 <pre>
-{ 
- "code" : <status-code>,
- "msg" : <string>,
- "value" : (SLICED) FLOWTABLESTATS  
-}
+ (SLICED) FLOWTABLESTATS  
 </pre>
 |}
 
