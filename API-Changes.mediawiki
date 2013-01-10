@@ -104,6 +104,8 @@ Internal JSON-RPC error.
           OPTIONAL DEFAULT "exact" 
  "recv_lldp" : <boolean> 
           OPTIONAL DEFAULT false
+ "flowmod-limit" : <number> 
+        OPTIONAL DEFAULT -1
 } 
 </pre>
 | 
@@ -139,6 +141,8 @@ None
         OPTIONAL
  "recv-lldp" : <boolean>, 
         OPTIONAL
+ "flowmod-limit" : <number> 
+        OPTIONAL
 }
 </pre>
 |
@@ -170,20 +174,6 @@ None
 { 
  "slice-name" : <name>, 
  "password" : <password> 
-}
-</pre>
-|
-<pre>
-  <boolean>  
-</pre>
-|-
-|
-[POST]
-:update-admin-password
-|
-<pre>
-{
- "password" : <password>
 }
 </pre>
 |
