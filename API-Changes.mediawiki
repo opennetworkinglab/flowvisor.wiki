@@ -201,7 +201,7 @@ None
 |
 <pre>
 [
- <flowspace-id>
+ <flowspace-name>
 ]
 </pre>
 |
@@ -216,6 +216,7 @@ None
 <pre>
 [
  { 
+   "name" : <string",
    "dpid" : <dpid>,
    "priority" : <number>, 
    "match" : <match-struct>, 
@@ -229,7 +230,7 @@ None
 </pre>
 |
 <pre>
-  [ <generated-ids> ]
+  <boolean>
 </pre> 
 |-
 |
