@@ -216,7 +216,7 @@ None
 <pre>
 [
  { 
-   "name" : <string",
+   "name" : <string>,
    "dpid" : <dpid>,
    "priority" : <number>, 
    "match" : <match-struct>, 
