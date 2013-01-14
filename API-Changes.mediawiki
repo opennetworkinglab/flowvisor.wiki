@@ -247,11 +247,13 @@ None
            OPTIONAL
    "match" : <match-struct>, 
            OPTIONAL
-   "slice-action" :
-   { 
+   "slice-action" : 
+   [
+    { 
       "slice-name" : <name> ", 
       "permission" : <perm-value> 
-   } OPTIONAL
+    } OPTIONAL
+   ]
  }
 ]
 </pre>
