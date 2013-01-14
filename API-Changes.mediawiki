@@ -220,11 +220,13 @@ None
    "dpid" : <dpid>,
    "priority" : <number>, 
    "match" : <match-struct>, 
-   "slice-action" : 
-   { 
+   "slice-action" :
+   [
+    { 
       "slice-name" : <name> ", 
       "permission" : <perm-value> 
-   }
+    }
+   ]
  }
 ]
 </pre>
