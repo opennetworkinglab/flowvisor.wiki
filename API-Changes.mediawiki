@@ -102,9 +102,11 @@ Internal JSON-RPC error.
  "password" : <password>, 
  "drop-policy" : "exact|rule", 
           OPTIONAL DEFAULT "exact" 
- "recv_lldp" : <boolean> 
+ "recv-lldp" : <boolean>, 
           OPTIONAL DEFAULT false
- "flowmod-limit" : <number> 
+ "flowmod-limit" : <number>, 
+        OPTIONAL DEFAULT -1
+ "rate-limit" : <number>
         OPTIONAL DEFAULT -1
 } 
 </pre>
@@ -141,7 +143,9 @@ None
         OPTIONAL
  "recv-lldp" : <boolean>, 
         OPTIONAL
- "flowmod-limit" : <number> 
+ "flowmod-limit" : <number>, 
+        OPTIONAL
+ "rate-limit" : <number>
         OPTIONAL
 }
 </pre>
@@ -242,7 +246,7 @@ None
 <pre>
 [
  { 
-   "id" : <flowspace-id>
+   "name" : <string>
    "dpid" : <dpid>, 
            OPTIONAL
    "priority" : <number>, 
@@ -273,7 +277,10 @@ None
 </pre>
 |
 <pre>
-  <version> 
+{
+  "flowvisor-version" : <version>,
+  "db-version" : <version>
+} 
 </pre>
 |-
 |
@@ -296,16 +303,11 @@ None
  "flowmod-limit" :
   {
    "slice-name" : <name>,
-   "dpid" : <dpid> OPTIONAL
+   "dpid" : <dpid>,
+   "limit" : <number>
   },
     OPTIONAL DEFAULT -1
- "rate-limit" : 
-  {
-   "slice-name" : <name>,
-   "rate" : <msgs-per-sec>
-  },
-    OPTIONAL DEFAULT -1
- "track-flows" : <boolean>, 
+  "track-flows" : <boolean>, 
     OPTIONAL DEFAULT false
  "stats-desc" : <boolean>, 
     OPTIONAL DEFAULT false
@@ -346,6 +348,7 @@ None
    [
     {
      "slice-name" : <name>,
+     "dpid" : <dpid>,
      "limit" : <number>
     }
    ],
@@ -367,15 +370,13 @@ None
 :save-config
 |
 <pre>
-{
- "configfile" : <string>
-}
+None
 </pre>
 |
 <pre>
-# Saves the config to the specified
-# file
-  <boolean> 
+# returns the config as a 
+# single text blob
+  <text> 
 </pre>
 |}
 
