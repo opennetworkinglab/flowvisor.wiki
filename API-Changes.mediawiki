@@ -311,8 +311,10 @@ None
     OPTIONAL DEFAULT false
  "stats-desc" : <boolean>, 
     OPTIONAL DEFAULT false
- "enable-topo-ctrl" : <boolean> 
+ "enable-topo-ctrl" : <boolean>,
     OPTIONAL DEFAULT false
+ "flow-stats-cache" : <number>
+    OPTIONAL DEFAULT 30 (seconds)
 }
 </pre>
 |
@@ -352,16 +354,10 @@ None
      "limit" : <number>
     }
    ],
-  "rate-limit" : 
-   [
-    {
-     "slice-name" : <name>,
-     "rate" : <msgs-per-sec>
-    }
-   ],
   "track-flows" : <boolean>, 
   "stats-desc" : <boolean>, 
-  "enable-topo-ctrl" : <boolean> 
+  "enable-topo-ctrl" : <boolean>,
+  "flow-stats-cache" : <number>, 
 }
 </pre>
 |-
