@@ -448,10 +448,20 @@ None
 |
 <pre>
 {
+  "dpid" : <dpid>,
   "num-ports" : <number>,
   "port-list" : [ <port-no> ],
   "port-names" : [ <port-names> ],
-  "connection" : <connection-id>
+  "connection" : <connection-id>,
+  "current-flowmod-usage" : 
+       {
+         <slicename> : <limit>,
+         <slicename> : <limit>,
+         .
+         .
+         .
+         <slicename> : <limit>
+       } 
 }
 </pre>
 |-
