@@ -572,7 +572,7 @@ None
   "average-delay" : <millisec-delay>,
   "instant-delay" : <millisec-delay>, 
   "active-db-sessions" : <number>,
-  "active-config-threads" : <number>
+  "idle-db-sessions" : <number>
 }
 </pre>
 |-
