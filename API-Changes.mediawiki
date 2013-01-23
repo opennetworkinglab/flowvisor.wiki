@@ -476,25 +476,39 @@ None
 </pre>
 |
 <pre>
+#There may be may sender-names, hence
+#the map
 {
-  "tx" : [
-           {
-             "msg-type" : <string>,
-             "count" : <number>
+  "tx" : { 
+           <sender-name> : {
+             <msg-type-name> : <value>,
+             <msg-type-name> : <value>,
+             .
+             .
+             .
+             <msg-type-name> : <value>
            }
-         ],
-  "rx" : [
-           {
-             "msg-type" : <string>,
-             "count" : <number>
+         },
+  "rx" : { 
+           <sender-name> : {
+             <msg-type-name> : <value>,
+             <msg-type-name> : <value>,
+             .
+             .
+             .
+             <msg-type-name> : <value>
            }
-         ],
-  "drop" : [
-           {
-             "msg-type" : <string>,
-             "count" : <number>
+         },
+  "drop" : { 
+           <sender-name> : {
+             <msg-type-name> : <value>,
+             <msg-type-name> : <value>,
+             .
+             .
+             .
+             <msg-type-name> : <value>
            }
-         ]
+         }
 }
 </pre>
 |-
@@ -509,25 +523,39 @@ None
 </pre>
 |
 <pre>
+#There may be may sender-names, hence
+#the map
 {
-  "tx" : [
-           {
-             "msg-type" : <string>,
-             "count" : <number>
+  "tx" : { 
+           <sender-name> : {
+             <msg-type-name> : <value>,
+             <msg-type-name> : <value>,
+             .
+             .
+             .
+             <msg-type-name> : <value>
            }
-         ],
-  "rx" : [
-           {
-             "msg-type" : <string>,
-             "count" : <number>
+         },
+  "rx" : { 
+           <sender-name> : {
+             <msg-type-name> : <value>,
+             <msg-type-name> : <value>,
+             .
+             .
+             .
+             <msg-type-name> : <value>
            }
-         ],
-  "drop" : [
-           {
-             "msg-type" : <string>,
-             "count" : <number>
+         },
+  "drop" : { 
+           <sender-name> : {
+             <msg-type-name> : <value>,
+             <msg-type-name> : <value>,
+             .
+             .
+             .
+             <msg-type-name> : <value>
            }
-         ]
+         }
 }
 </pre>
 |-
