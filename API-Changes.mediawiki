@@ -223,7 +223,11 @@ None
    "name" : <string>,
    "dpid" : <dpid>,
    "priority" : <number>, 
-   "match" : <match-struct>, 
+   "match" : <match-struct>,
+   "queues" : [ <queue_id> ],
+            OPTIONAL
+   "force-enqueue" : <queue_id>,
+            OPTIONAL
    "slice-action" :
    [
     { 
@@ -253,6 +257,10 @@ None
            OPTIONAL
    "match" : <match-struct>, 
            OPTIONAL
+   "queues" : [ <queue_id> ],
+            OPTIONAL
+   "force-enqueue" : <queue_id>,
+            OPTIONAL
    "slice-action" : 
    [
     { 
