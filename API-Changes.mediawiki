@@ -402,6 +402,8 @@ None
 </pre>
 |
 <pre>
+# msg field to be used 
+# for ad-hoc communication
 { 
   "slice-name" : <name>,
   "controller-url" : <pseudo-url>, 
@@ -409,7 +411,8 @@ None
   "drop-policy" : "exact|rule",
   "recv-lldp" : <boolean>,
   "current-rate" : "msgs-per-sec",
-  "current-flowmod-usage" : <number> 
+  "current-flowmod-usage" : <number>,
+  "msg" : <string> 
 }
 </pre>
 |-
