@@ -9,6 +9,7 @@
     * Design Documents
         * [API Changes](https://github.com/OPENNETWORKINGLAB/flowvisor/wiki/API-Changes)
         * [Resource and Slice limits](https://github.com/OPENNETWORKINGLAB/flowvisor/wiki/Resource-and-slice-limits)
+        * [Deleted or Admin downed slice processing](https://github.com/OPENNETWORKINGLAB/flowvisor/wiki/Deleted-or-Downed-Slice)
     * Architecture
         * [IO Overview](https://github.com/OPENNETWORKINGLAB/flowvisor/wiki/IO-Overview)
         * Actions
