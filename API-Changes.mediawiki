@@ -102,9 +102,11 @@ Internal JSON-RPC error.
  "password" : <password>, 
  "drop-policy" : "exact|rule", 
           OPTIONAL DEFAULT "exact" 
- "recv_lldp" : <boolean> 
+ "recv-lldp" : <boolean>, 
           OPTIONAL DEFAULT false
- "flowmod-limit" : <number> 
+ "flowmod-limit" : <number>, 
+        OPTIONAL DEFAULT -1
+ "rate-limit" : <number>
         OPTIONAL DEFAULT -1
 } 
 </pre>
@@ -141,7 +143,9 @@ None
         OPTIONAL
  "recv-lldp" : <boolean>, 
         OPTIONAL
- "flowmod-limit" : <number> 
+ "flowmod-limit" : <number>, 
+        OPTIONAL
+ "rate-limit" : <number>
         OPTIONAL
 }
 </pre>
@@ -201,7 +205,7 @@ None
 |
 <pre>
 [
- <flowspace-id>
+ <flowspace-name>
 ]
 </pre>
 |
@@ -216,20 +220,27 @@ None
 <pre>
 [
  { 
+   "name" : <string>,
    "dpid" : <dpid>,
    "priority" : <number>, 
-   "match" : <match-struct>, 
-   "slice-action" : 
-   { 
+   "match" : <match-struct>,
+   "queues" : [ <queue_id> ],
+            OPTIONAL
+   "force-enqueue" : <queue_id>,
+            OPTIONAL
+   "slice-action" :
+   [
+    { 
       "slice-name" : <name> ", 
       "permission" : <perm-value> 
-   }
+    }
+   ]
  }
 ]
 </pre>
 |
 <pre>
-  [ <generated-ids> ]
+  <boolean>
 </pre> 
 |-
 |
@@ -239,18 +250,24 @@ None
 <pre>
 [
  { 
-   "id" : <flowspace-id>
+   "name" : <string>
    "dpid" : <dpid>, 
            OPTIONAL
    "priority" : <number>, 
            OPTIONAL
    "match" : <match-struct>, 
            OPTIONAL
-   "slice-action" :
-   { 
+   "queues" : [ <queue_id> ],
+            OPTIONAL
+   "force-enqueue" : <queue_id>,
+            OPTIONAL
+   "slice-action" : 
+   [
+    { 
       "slice-name" : <name> ", 
       "permission" : <perm-value> 
-   } OPTIONAL
+    } OPTIONAL
+   ]
  }
 ]
 </pre>
@@ -268,7 +285,10 @@ None
 </pre>
 |
 <pre>
-  <version> 
+{
+  "flowvisor-version" : <version>,
+  "db-version" : <version>
+} 
 </pre>
 |-
 |
@@ -291,21 +311,18 @@ None
  "flowmod-limit" :
   {
    "slice-name" : <name>,
-   "dpid" : <dpid> OPTIONAL
+   "dpid" : <dpid>,
+   "limit" : <number>
   },
     OPTIONAL DEFAULT -1
- "rate-limit" : 
-  {
-   "slice-name" : <name>,
-   "rate" : <msgs-per-sec>
-  },
-    OPTIONAL DEFAULT -1
- "track-flows" : <boolean>, 
+  "track-flows" : <boolean>, 
     OPTIONAL DEFAULT false
  "stats-desc" : <boolean>, 
     OPTIONAL DEFAULT false
- "enable-topo-ctrl" : <boolean> 
+ "enable-topo-ctrl" : <boolean>,
     OPTIONAL DEFAULT false
+ "flow-stats-cache" : <number>
+    OPTIONAL DEFAULT 30 (seconds)
 }
 </pre>
 |
@@ -341,19 +358,14 @@ None
    [
     {
      "slice-name" : <name>,
+     "dpid" : <dpid>,
      "limit" : <number>
-    }
-   ],
-  "rate-limit" : 
-   [
-    {
-     "slice-name" : <name>,
-     "rate" : <msgs-per-sec>
     }
    ],
   "track-flows" : <boolean>, 
   "stats-desc" : <boolean>, 
-  "enable-topo-ctrl" : <boolean> 
+  "enable-topo-ctrl" : <boolean>,
+  "flow-stats-cache" : <number>, 
 }
 </pre>
 |-
@@ -362,15 +374,13 @@ None
 :save-config
 |
 <pre>
-{
- "configfile" : <string>
-}
+None
 </pre>
 |
 <pre>
-# Saves the config to the specified
-# file
-  <boolean> 
+# returns the config as a 
+# single text blob
+  <text> 
 </pre>
 |}
 
@@ -392,6 +402,8 @@ None
 </pre>
 |
 <pre>
+# msg field to be used 
+# for ad-hoc communication
 { 
   "slice-name" : <name>,
   "controller-url" : <pseudo-url>, 
@@ -399,7 +411,8 @@ None
   "drop-policy" : "exact|rule",
   "recv-lldp" : <boolean>,
   "current-rate" : "msgs-per-sec",
-  "current-flowmod-usage" : <number> 
+  "current-flowmod-usage" : <number>,
+  "msg" : <string> 
 }
 </pre>
 |-
@@ -446,10 +459,20 @@ None
 |
 <pre>
 {
+  "dpid" : <dpid>,
   "num-ports" : <number>,
   "port-list" : [ <port-no> ],
   "port-names" : [ <port-names> ],
-  "connection" : <connection-id>
+  "connection" : <connection-id>,
+  "current-flowmod-usage" : 
+       {
+         <slicename> : <limit>,
+         <slicename> : <limit>,
+         .
+         .
+         .
+         <slicename> : <limit>
+       } 
 }
 </pre>
 |-
@@ -464,25 +487,39 @@ None
 </pre>
 |
 <pre>
+#There may be may sender-names, hence
+#the map
 {
-  "tx" : [
-           {
-             "msg-type" : <string>,
-             "count" : <number>
+  "tx" : { 
+           <sender-name> : {
+             <msg-type-name> : <value>,
+             <msg-type-name> : <value>,
+             .
+             .
+             .
+             <msg-type-name> : <value>
            }
-         ],
-  "rx" : [
-           {
-             "msg-type" : <string>,
-             "count" : <number>
+         },
+  "rx" : { 
+           <sender-name> : {
+             <msg-type-name> : <value>,
+             <msg-type-name> : <value>,
+             .
+             .
+             .
+             <msg-type-name> : <value>
            }
-         ],
-  "drop" : [
-           {
-             "msg-type" : <string>,
-             "count" : <number>
+         },
+  "drop" : { 
+           <sender-name> : {
+             <msg-type-name> : <value>,
+             <msg-type-name> : <value>,
+             .
+             .
+             .
+             <msg-type-name> : <value>
            }
-         ]
+         }
 }
 </pre>
 |-
@@ -497,25 +534,39 @@ None
 </pre>
 |
 <pre>
+#There may be may sender-names, hence
+#the map
 {
-  "tx" : [
-           {
-             "msg-type" : <string>,
-             "count" : <number>
+  "tx" : { 
+           <sender-name> : {
+             <msg-type-name> : <value>,
+             <msg-type-name> : <value>,
+             .
+             .
+             .
+             <msg-type-name> : <value>
            }
-         ],
-  "rx" : [
-           {
-             "msg-type" : <string>,
-             "count" : <number>
+         },
+  "rx" : { 
+           <sender-name> : {
+             <msg-type-name> : <value>,
+             <msg-type-name> : <value>,
+             .
+             .
+             .
+             <msg-type-name> : <value>
            }
-         ],
-  "drop" : [
-           {
-             "msg-type" : <string>,
-             "count" : <number>
+         },
+  "drop" : { 
+           <sender-name> : {
+             <msg-type-name> : <value>,
+             <msg-type-name> : <value>,
+             .
+             .
+             .
+             <msg-type-name> : <value>
            }
-         ]
+         }
 }
 </pre>
 |-
@@ -532,7 +583,7 @@ None
   "average-delay" : <millisec-delay>,
   "instant-delay" : <millisec-delay>, 
   "active-db-sessions" : <number>,
-  "active-config-threads" : <number>
+  "idle-db-sessions" : <number>
 }
 </pre>
 |-
