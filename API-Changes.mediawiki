@@ -106,8 +106,10 @@ Internal JSON-RPC error.
           OPTIONAL DEFAULT false
  "flowmod-limit" : <number>, 
         OPTIONAL DEFAULT -1
- "rate-limit" : <number>
+ "rate-limit" : <number>,
         OPTIONAL DEFAULT -1
+ "admin-status" : <boolean>
+        OPTIONAL DEFAULT false
 } 
 </pre>
 | 
@@ -145,7 +147,9 @@ None
         OPTIONAL
  "flowmod-limit" : <number>, 
         OPTIONAL
- "rate-limit" : <number>
+ "rate-limit" : <number>,
+        OPTIONAL
+ "admin-status" : <boolean>
         OPTIONAL
 }
 </pre>
@@ -160,9 +164,7 @@ None
 |
 <pre>
 {
- "slice-name" : <name>,
- "preserve-flowspace" : <boolean> 
-         OPTIONAL DEFAULT false
+ "slice-name" : <name>
 }
 </pre>
 |
