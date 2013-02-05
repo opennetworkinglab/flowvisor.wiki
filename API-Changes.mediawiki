@@ -126,7 +126,12 @@ None
 </pre>
 |
 <pre>
- [ <slice_names> ]   
+ [ 
+  { 
+    "slice-name" : <name>,
+    "admin-status" <boolean>
+  }
+ ]   
 </pre>
 |-
 |
@@ -193,7 +198,10 @@ None
 |
 <pre>
 {
-"slice-name" : <name> OPTIONAL 
+ "slice-name" : <name> 
+    OPTIONAL
+ "show-disabled" : <boolean>
+    OPTIONAL 
 }
 </pre>
 |
