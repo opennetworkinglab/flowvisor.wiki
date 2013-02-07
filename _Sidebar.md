@@ -22,6 +22,5 @@
 * Processes
     * [Filing New Issues](https://github.com/OPENNETWORKINGLAB/flowvisor/wiki/Filing-New-Issues)
     * [New Features](https://github.com/OPENNETWORKINGLAB/flowvisor/wiki/New-Features)
-    * [Making Releases](https://github.com/OPENNETWORKINGLAB/flowvisor/wiki/Making-Releases)
 * [RoadMap](https://github.com/OPENNETWORKINGLAB/flowvisor/wiki/RoadMap)        
         
