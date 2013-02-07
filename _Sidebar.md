@@ -20,7 +20,7 @@
              * [Packet Out] (https://github.com/OPENNETWORKINGLAB/flowvisor/wiki/Packet-Out)
              * [Statistics]((https://github.com/OPENNETWORKINGLAB/flowvisor/wiki/Statistics)
 * **Processes**
-    * [Filing New Issues](https://github.com/OPENNETWORKINGLAB/flowvisor/wiki/Filing-New-Issues)
+    * [Filing New Issues](https://github.com/OPENNETWORKINGLAB/flowvisor/wiki/Filing-New-Issues-or-bugs)
     * [New Features](https://github.com/OPENNETWORKINGLAB/flowvisor/wiki/New-Features)
 * [RoadMap](https://github.com/OPENNETWORKINGLAB/flowvisor/wiki/RoadMap)        
         
