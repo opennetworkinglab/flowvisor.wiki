@@ -1,25 +1,25 @@
 * [System Requirements](https://github.com/OPENNETWORKINGLAB/flowvisor/wiki/System-Requirements)
-* Installation
+* **Installation**
     * from [source](https://github.com/OPENNETWORKINGLAB/flowvisor/wiki/Installation-from-Source)
     * from [binary](https://github.com/OPENNETWORKINGLAB/flowvisor/wiki/Installation-from-Binary)
 * [FlowVisor FAQ](https://github.com/OPENNETWORKINGLAB/flowvisor/wiki/FAQ)
 * [CLI User Guide](https://github.com/OPENNETWORKINGLAB/flowvisor/wiki/CLI)
 * [Papers](https://github.com/OPENNETWORKINGLAB/flowvisor/wiki/Papers)
-* Development
-    * Design Documents
+* **Development**
+    * **Design Documents**
         * [API Changes](https://github.com/OPENNETWORKINGLAB/flowvisor/wiki/API-Changes)
         * [Resource and Slice limits](https://github.com/OPENNETWORKINGLAB/flowvisor/wiki/Resource-and-slice-limits)
         * [Deleted or Admin downed slice processing](https://github.com/OPENNETWORKINGLAB/flowvisor/wiki/Deleted-or-Downed-Slice)
-    * Architecture
+    * **Architecture**
         * [IO Overview](https://github.com/OPENNETWORKINGLAB/flowvisor/wiki/IO-Overview)
-        * Actions
+        * **Actions**
              * [Output](https://github.com/OPENNETWORKINGLAB/flowvisor/wiki/Output-Action)
-        * Messages
+        * **Messages**
              * [FlowMod](https://github.com/OPENNETWORKINGLAB/flowvisor/wiki/FlowMod-Message)
              * [Packet In](https://github.com/OPENNETWORKINGLAB/flowvisor/wiki/Packet-In)
              * [Packet Out] (https://github.com/OPENNETWORKINGLAB/flowvisor/wiki/Packet-Out)
              * [Statistics]((https://github.com/OPENNETWORKINGLAB/flowvisor/wiki/Statistics)
-* Processes
+* **Processes**
     * [Filing New Issues](https://github.com/OPENNETWORKINGLAB/flowvisor/wiki/Filing-New-Issues)
     * [New Features](https://github.com/OPENNETWORKINGLAB/flowvisor/wiki/New-Features)
 * [RoadMap](https://github.com/OPENNETWORKINGLAB/flowvisor/wiki/RoadMap)        
