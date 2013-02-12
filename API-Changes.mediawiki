@@ -288,7 +288,7 @@ None
 |-
 |
 [POST]
-:get-version
+:list-version
 |
 <pre>
 None
