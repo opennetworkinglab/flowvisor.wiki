@@ -109,7 +109,7 @@ Internal JSON-RPC error.
  "rate-limit" : <number>,
         OPTIONAL DEFAULT -1
  "admin-status" : <boolean>
-        OPTIONAL DEFAULT false
+        OPTIONAL DEFAULT true
 } 
 </pre>
 | 
