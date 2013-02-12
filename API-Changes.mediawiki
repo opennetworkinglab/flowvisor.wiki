@@ -618,17 +618,44 @@ None
 |-
 |
 [POST]
-:list-stats
+:register-event-callback
 |
 <pre>
+# event-type is:
+#   DEVICE_CONNECTED  
+#   SLICE_CONNECTED
+#   SLICE_DISCONNECTED
 {
-  "slice-name" : <name> OPTIONAL
+  "url" : <url>,
+  "method" : <method_name>,
+  "event-type" : <ev_type>,
+  "name" : <string>
 }
 </pre>
 |
 <pre>
- (SLICED) FLOWTABLESTATS  
+ <boolean>  
+</pre>
+|-
+|
+[POST]
+:unregister-event-callback
+|
+<pre>
+# event-type is:
+#   DEVICE_CONNECTED  
+#   SLICE_CONNECTED
+#   SLICE_DISCONNECTED
+{
+  "method" : <method_name>,
+  "event-type" : <ev_type>,
+  "name" : <string>
+}
+</pre>
+|
+<pre>
+ <boolean>  
 </pre>
 |}
 
-API for obtaining OpenFlow stats and registering topology callback events will be added soon.
+API for obtaining OpenFlow stats will be added soon.
