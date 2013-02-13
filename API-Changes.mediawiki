@@ -365,13 +365,12 @@ None
     }
    ],
   "flowmod-limit" : 
-   [
-    {
-     "slice-name" : <name>,
-     "dpid" : <dpid>,
-     "limit" : <number>
+    { <slice-name> : 
+     {
+      <dpid> : <limit>
+     }
     }
-   ],
+   ,
   "track-flows" : <boolean>, 
   "stats-desc" : <boolean>, 
   "enable-topo-ctrl" : <boolean>,
