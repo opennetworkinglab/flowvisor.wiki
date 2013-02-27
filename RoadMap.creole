@@ -31,5 +31,5 @@ Here is a list of stable, unstable, and stable verions of FlowVisor. On top of t
 
 = Upcoming Versions
 
-* Stable - [[FlowVisor 1.0.0 | https://github.com/OPENNETWORKINGLAB/flowvisor/issues?milestone=2&state=open]] - Planned Released Date 2/28/2012
+* Stable - [[FlowVisor 1.0.0 | https://github.com/OPENNETWORKINGLAB/flowvisor/issues?milestone=2&state=open]] - Planned Released Date 2/28/2013
     ** New JSON API amongst others see [[FlowVisor 1.0.0 | https://github.com/OPENNETWORKINGLAB/flowvisor/issues?milestone=2&state=open]] for complete list.
