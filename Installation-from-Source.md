@@ -39,7 +39,7 @@ or
 
 ### Upgrading FlowVisor
 
-When upgrading, FlowVisor may update the structure of its internal database. Therefore it is important to save the configuration file after an upgrade, by running:
+When upgrading, FlowVisor may update the structure of its internal database. Therefore it is important to save the configuration file before an upgrade, by running:
 
 On a pre-1.0 FlowVisor:
 
