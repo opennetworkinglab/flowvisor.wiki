@@ -1,50 +1,79 @@
-As of right now, we have binary for all platforms that can run a java application and support debian packages. 
+We release binary packages for all Linux platforms that can run Java applications, and support both Debian/Ubuntu (.deb) platforms, as well as RHEL6/CentOS6 (.rpm).
 
-### Builds
+### Debian installation
 
-* Release - the latest and greatest
-    * Add `deb http://updates.onlab.us/debian stable contrib` to /etc/apt/sources.list
-* Staging - what coming next
-    * Add `deb http://updates.onlab.us/debian staging contrib` to /etc/apt/sources.list
-* Nightly - the bleeding edge
-    * Add `deb http://updates.onlab.us/debian unstable contrib` to /etc/apt/sources.list
+1. Obtain the repository public key: `$ wget http://updates.onlab.us/GPG-KEY-ONLAB`
 
-### Installation procedure
+2. Install the repository public key: `$ sudo apt-key add GPG-KEY-ONLAB`
 
-First obtain the repository public key:
+3. Add the following line to /etc/apt/sources.list
+   * Release - the latest and greatest: `deb http://updates.onlab.us/debian stable/`
+   * Staging - what's coming next: `deb http://updates.onlab.us/debian staging/`
+   * Nightly - the bleeding edge: `deb http://updates.onlab.us/debian unstable/`
 
-`$ wget http://updates.onlab.us/debian/onlab-repo.gpg`
+4. Update your apt database: `$ sudo apt-get update`
 
-`$ sudo apt-key add onlab-repo.gpg`
+5. Install FlowVisor: `$ sudo apt-get install flowvisor` (note that this will create a flowvisor user and group on your system)
 
-Then, update your apt database:
+6. If you prefer to install an older version instead of the most recent one:
+   * Find out which versions are available: `$ apt-cache show flowvisor`
+   * Install it: `$ sudo apt-get install flowvisor=version` (be sure to specify the release number, e.g., use 0.9.18-1 instead of 0.9.18)
 
-`$ sudo apt-get update`
 
-Next, install FlowVisor:
+***
 
-`$ sudo apt-get install flowvisor`
 
-Note that this will create a flowvisor user on your system.
+### RHEL6/CentOS6 installation
 
-Finally, deploy the database and generate a configuration file:
+1.  Obtain the repository public key: `$ wget http://updates.onlab.us/GPG-KEY-ONLAB`
 
-`$ sudo -u flowvisor fvconfig generate /etc/flowvisor/config.json`
+2. Install the repository public key: `$ sudo rpm --import GPG-KEY-ONLAB`
 
-Now, you can run FlowVisor by running (make sure you run it as the flow visor user):
+3. Create the file /etc/yum.repos.d/onlab.repo with the following contents
+   * Release - the latest and greatest
+      * <pre>name=ON.Lab Software Releases
+        baseurl=http://updates.onlab.us/rpm/stable
+        enabled=1</pre>
+   * Staging - what's coming next
+      * <pre>name=ON.Lab Software Releases
+        baseurl=http://updates.onlab.us/rpm/staging
+        enabled=1</pre>
+   * Nightly - the bleeding edge
+      * <pre>name=ON.Lab Software Releases
+        baseurl=http://updates.onlab.us/rpm/unstable
+        enabled=1</pre>
 
-`$ sudo -u flowvisor flowvisor`
+4. Update your yum database: `$ sudo yum update`
+
+5. Install FlowVisor: `$ sudo yum install flowvisor` (note that this will create a flowvisor user and group on your system)
+
+6. If you prefer to install an older version instead of the most recent one:
+   * Find out which versions are available: `$ yum list --showduplicates flowvisor`
+   * Install it: `$ sudo yum install flowvisor-version`
+
+***
+
+### Initializing and running FlowVisor
+
+1. Deploy the database and generate a configuration file: `$ sudo -u flowvisor fvconfig generate /etc/flowvisor/config.json`
+
+2. Run FlowVisor
+
+    `$ sudo -u flowvisor flowvisor` (make sure you run it as the flowvisor user)
  
-or
+    OR
 
-`$ sudo /etc/init.d/flowvisor start`
-(runs FlowVisor as user flowvisor)
+    `$ sudo /etc/init.d/flowvisor start` (runs FlowVisor as user flowvisor automatically)
+
+***
 
 ### Upgrading FlowVisor
 
-When upgrading, FlowVisor may update the structure of its internal database. Therefore it is important to save the configuration file after an upgrade, by running:
+When upgrading, FlowVisor may update the structure of its internal database. Therefore it is important to save the configuration file **before** an upgrade, by running:
 
 `fvctl dumpConfig config.json`
+
+***
 
 ### Note
 

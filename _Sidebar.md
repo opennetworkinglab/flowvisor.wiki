@@ -1,5 +1,4 @@
 * [System Requirements](https://github.com/OPENNETWORKINGLAB/flowvisor/wiki/System-Requirements)
-* [**XML-RPC Deprecated**](https://github.com/OPENNETWORKINGLAB/flowvisor/wiki/JSONRPC)
 * **Installation**
     * from [source](https://github.com/OPENNETWORKINGLAB/flowvisor/wiki/Installation-from-Source)
     * from [binary](https://github.com/OPENNETWORKINGLAB/flowvisor/wiki/Installation-from-Binary)
