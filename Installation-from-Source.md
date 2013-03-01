@@ -41,12 +41,18 @@ or
 
 When upgrading, FlowVisor may update the structure of its internal database. Therefore it is important to save the configuration file after an upgrade, by running:
 
+On a pre-1.0 FlowVisor:
+
 `fvctl dumpConfig config.json`
+
+On a 1.0 or post-1.0 FlowVisor:
+
+`fvctl save-config config.json`
 
 ### Note
 
 All configuration changes are done in the db in place during the execution. If you would like to dump the contents of the db, run:
 
-`$ fvctl dumpConfig config.json`
+`$ fvctl save-config config.json`
 
 Good luck!
