@@ -33,15 +33,18 @@ We release binary packages for all Linux platforms that can run Java application
    * Release - the latest and greatest
       * <pre>name=ON.Lab Software Releases
         baseurl=http://updates.onlab.us/rpm/stable
-        enabled=1</pre>
+        enabled=1
+        gpgcheck=1</pre>
    * Staging - what's coming next
       * <pre>name=ON.Lab Software Releases
         baseurl=http://updates.onlab.us/rpm/staging
-        enabled=1</pre>
+        enabled=1
+        gpgcheck=1</pre>
    * Nightly - the bleeding edge
       * <pre>name=ON.Lab Software Releases
         baseurl=http://updates.onlab.us/rpm/unstable
-        enabled=1</pre>
+        enabled=1
+        gpgcheck=1</pre>
 
 4. Update your yum database: `$ sudo yum update`
 
