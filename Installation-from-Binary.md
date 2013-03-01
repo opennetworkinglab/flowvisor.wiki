@@ -17,7 +17,7 @@ We release binary packages for all Linux platforms that can run Java application
 
 6. If you prefer to install an older version instead of the most recent one:
    * Find out which versions are available: `$ apt-cache show flowvisor`
-   * Install it: `$ sudo apt-get install flowvisor=version` (be sure to specify the release number, e.g., use 0.9.18-1 instead of 0.9.18)
+   * Install it: `$ sudo apt-get install flowvisor=version` (be sure to specify the release number, e.g., use 0.8.17-1 instead of 0.8.17)
 
 
 ***
