@@ -31,17 +31,20 @@ We release binary packages for all Linux platforms that can run Java application
 
 3. Create the file /etc/yum.repos.d/onlab.repo with the following contents
    * Release - the latest and greatest
-      * <pre>name=ON.Lab Software Releases
+      * <pre>[onlab]
+        name=ON.Lab Software Releases
         baseurl=http://updates.onlab.us/rpm/stable
         enabled=1
         gpgcheck=1</pre>
    * Staging - what's coming next
-      * <pre>name=ON.Lab Software Releases
+      * <pre>[onlab]
+        name=ON.Lab Software Releases
         baseurl=http://updates.onlab.us/rpm/staging
         enabled=1
         gpgcheck=1</pre>
    * Nightly - the bleeding edge
-      * <pre>name=ON.Lab Software Releases
+      * <pre>[onlab]
+        name=ON.Lab Software Releases
         baseurl=http://updates.onlab.us/rpm/unstable
         enabled=1
         gpgcheck=1</pre>
