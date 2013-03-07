@@ -1,1 +1,1 @@
-Currently all the OF stats messages are handled completely transparently by FV, ie. they are not sliced at all. One exception is the port stats reply message which checks whether the port is in a slice or not.
+As of FlowVisor 1.0, statistics are provided on a per-slice basis.
