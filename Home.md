@@ -8,7 +8,7 @@
 # Download
 
 * Get the latest Debian/Ubuntu binary from our repo: 
-      * Add `deb http://updates.onlab.us/debian stable contrib` to your /etc/sources.list
+      * Add `deb http://updates.onlab.us/debian stable/` to your /etc/sources.list
       * `sudo apt-get update && sudo apt-get install flowvisor`
 * Or get the source directly from the git repository:
       * `git clone git://github.com/OPENNETWORKINGLAB/flowvisor.git`
