@@ -4,6 +4,30 @@ Here is a list of stable, unstable, and stable verions of FlowVisor. On top of t
 
 = Current Versions 
 
+FlowVisor 1.0.0 : February 28 2013
+    * FLOWVISOR-161 : Make it easy for GENI people to find versions other than the latest
+    * FLOWVISOR-160 : FV does not negotiate an acceptable OpenFlow version if a switch advertises >1.0
+    * FLOWVISOR-151 : JSON API for get-version
+    * FLOWVISOR-138 : Debian package depends on a lot of X libraries
+    * FLOWVISOR-128 : Rotate /var/log/flowvisor/flowvisor-stderr.log
+    * FLOWVISOR-112 : No per-slice control of NO_FLOOD
+    * FLOWVISOR-107 : FV should write log messages syslog can more easily condense
+    * FLOWVISOR-94  : Changes to envs.sh are lost when the package is removed
+    * FLOWVISOR-91  : Adding flowspace rules takes longer when there are more rules
+    * FLOWVISOR-89  : Unified API for getting/setting configuration variables
+    * FLOWVISOR-87  : changeFlowSpace is very slow
+    * FLOWVISOR-80  : Publish a FlowVisor RPM
+    * FLOWVISOR-71  : slice-based flow stats
+    * FLOWVISOR-67  : Software rate limit per slice
+    * FLOWVISOR-65  : Provide RPC API as JSON service
+    * FLOWVISOR-60  : Need to be able to set a slice as "administratively down"
+    * FLOWVISOR-49  : dl_vlan only accepts in decimal and only prints in hex
+    * FLOWVISOR-24  : need to flush old flow entries
+    * FLOWVISOR-7   : Queue_stats: FV doesn't filter the ports for a slice
+    * FLOWVISOR-6   : Aggregate_flow_stats_req: FV doesn't extract the request
+
+= Previous Releases 
+
 * Staging - [[FlowVisor 0.10.0 | https://github.com/OPENNETWORKINGLAB/flowvisor/issues?milestone=1&state=open]] - Released Date 11/30/2013
     ** FLOWVISOR-32  Assign queue to slice
     ** FLOWVISOR-111 Per slice per dpid slice tcam usage limits
@@ -31,5 +55,11 @@ Here is a list of stable, unstable, and stable verions of FlowVisor. On top of t
 
 = Upcoming Versions
 
-* Stable - [[FlowVisor 1.0.0 | https://github.com/OPENNETWORKINGLAB/flowvisor/issues?milestone=2&state=open]] - Planned Released Date 2/28/2013
-    ** New JSON API amongst others see [[FlowVisor 1.0.0 | https://github.com/OPENNETWORKINGLAB/flowvisor/issues?milestone=2&state=open]] for complete list.
+* Stable - [[FlowVisor 1.2.0 | https://github.com/OPENNETWORKINGLAB/flowvisor/issues?milestone=3&state=open]] - Planned Released Date 5/31/2013
+    ** FLOWVISOR-15: LLDP packet made by FlowVisor doesn't have "the end of LLDPDU" nor a TLV header before padding(0xcafebabe) 
+    ** FLOWVISOR-42 : need to virtualize flow_mod priorities
+    **FLOWVISOR-59  : Flowvisor should be able to ask the flow table from the switch
+    **FLOWVISOR-62  : allow slice perms to be specfied with "rwd" in addition to by number
+    **FLOWVISOR-68  : "monitoring slice" feature request
+    **FLOWVISOR-158 : Control planes with multiple flowvisors should not broadcast LLDP packet-ins to all slices
+    **FLOWVISOR-183 : Peer flowvisors have issues with slicing LLDP traffic
