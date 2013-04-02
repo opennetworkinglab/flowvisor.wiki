@@ -7,7 +7,7 @@ FlowVisor is an interesting and high-impact project which is also fun to work on
 **Mentoring**: A participant in GSOC would choose one or more projects and be advised by a project mentor, either one of the core [FlowVisor developers](https://github.com/opennetworkinglab?tab=members) or another contributor to the project.
 
 **Projects**: 
-We have identified a wide variety of potential GSOC projects for FlowVisor, and the current, detailed list is available at the Ideas page on the FlowVisor wiki at http://github.com/opennetworkinglab/FlowVisor/wiki/Ideas
+We have identified a wide variety of potential GSOC projects for FlowVisor, and the current, detailed list is available at the Ideas page on the FlowVisor wiki at http://github.com/opennetworkinglab/FlowVisor/wiki/FlowVisor-Project-Ideas
 
 Projects are grouped by complexity/difficulty as well as whether we have starter code. The project(s) will be selected by agreement between the potential mentor(s) and participant(s), based on participant interest, experience and knowledge, as well as project impact, project difficulty, and mentor availability and interest.
 
