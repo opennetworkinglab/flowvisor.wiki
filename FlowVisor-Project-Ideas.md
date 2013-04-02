@@ -1,4 +1,4 @@
- ## FlowVisor Project Ideas
+
 
 This page summarizes various ideas for features and future functionality for FlowVisor. It may be used as source material for potential features for any FlowVisor developer (or motivated user!) to implement, as well as potential projects for Google Summer of Code or other mentoring programs or internships.
 
