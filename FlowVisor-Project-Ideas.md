@@ -50,3 +50,19 @@ FlowVisor creates slices by slicing the OpenFlow header space. Currently ports a
 *Difficulty Level*: Hard
 
 *Prerequisites*: JAVA
+
+### OpenFlow Orchestration
+
+FOAM is being developed at ON.Lab as a provisioning tool for OpenFlow-enabled networks. As of now, it is primarily deployed in the GENI network (http://www.geni.net/), where it allows easy creation of experimental networks over a shared infrastructure.
+
+We believe FOAM can evolve to serve as a general-purpose orchestration tool in any large-scale OpenFlow deployment, and automate the configuration, management and provisioning over large collections of switches. To help wide- spread adoption across a wide range of vendors and systems, a standards-based approach is much preferred. As it happens, the Open Networking Foundation (https://www.opennetworking.org/) has released a standard called OF-Config, short for OpenFlow Configuration and Management Protocol.
+
+The goal of this project is to develop the necessary interfaces and logic to handle automated discovery, configuration, management, and provisioning of OpenFlow- enabled networks. As not all switches support OF-Config out of the box (typically these have a vendor-defined configuration interface), a pluggable architecture is needed to support the widest range of switches and to facilitate future extensions.
+
+This project involves developing a software stack to handle communication between FOAM and networking equipment, as well as an API to allow network administrators to easily acquire, monitor, and change the network's configuration. Students will be exposed to API design, database concepts, networking protocols and general software development. Implementation will be done preferentially in either Java or Python, but this might change depending on requirements and the student's background.
+
+*Expected Results*: An implementation of the OF-CONFIG Protocol.
+
+*Difficulty Level*: Hard
+
+*Prerequisites*: Python, API Design
