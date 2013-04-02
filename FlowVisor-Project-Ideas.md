@@ -1,9 +1,8 @@
-
 This page summarizes various ideas for features and future functionality for FlowVisor. It may be used as source material for potential features for any FlowVisor developer (or motivated user!) to implement, as well as potential projects for Google Summer of Code or other mentoring programs or internships.
 
 ## Google Summer of Code Information
 
-Mininet is an interesting and high-impact project which is also fun to work on, and we're excited to be applying to the Google Summer Of Code (GSOC) in the hope of attracting energetic and motivated developers.
+FlowVisor is an interesting and high-impact project which is also fun to work on, and we're excited to be applying to the Google Summer Of Code (GSOC) in the hope of attracting energetic and motivated developers.
 
 **Mentoring**: A participant in GSOC would choose one or more projects and be advised by a project mentor, either one of the core [FlowVisor developers](https://github.com/opennetworkinglab?tab=members) or another contributor to the project.
 
