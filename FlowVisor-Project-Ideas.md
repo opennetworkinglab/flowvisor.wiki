@@ -73,7 +73,7 @@ We believe FOAM can evolve to serve as a general-purpose orchestration tool in a
 
 The goal of this project is to implement a OpenStack Quantum plugin for FOAM. Time permitting, further developments might include integrating compute and/or storage plugins to render FOAM as an all-encompassing orchestration tool. Students will be exposed to API design and implementation, database concepts, networking protocols and general open source software development. Implementation will be done preferentially in either Java or Python, but this might change depending on requirements and the student's background.
 
-*Expected Results*: An implementation of a FOAM plugin that implements the OpenStack Quantum specification.
+*Expected Results*: An implementation of a FOAM plugin for the OpenStack Quantum specification.
 
 *Difficulty Level*: Hard
 
