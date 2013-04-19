@@ -1,5 +1,7 @@
 '''DOCUMENT IN CONSTRUCTION'''
 
+Do to a bug in the github page rendering you can find this page in PDF format [https://github.com/OPENNETWORKINGLAB/flowvisor/wiki/API_Changes.pdf here].
+
 = API Changes =
 
 We are transitioning the API to JSON from XMLRPC. The API syntax may change in some areas and therefore this document is intended to details these changes. These changes will be introduced as of FlowVisor 1.0.
