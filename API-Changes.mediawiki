@@ -1,6 +1,6 @@
 '''DOCUMENT IN CONSTRUCTION'''
 
-Do to a bug in the github page rendering you can find this page in PDF format [https://github.com/OPENNETWORKINGLAB/flowvisor/wiki/API_Changes.pdf here].
+Due to a bug in the github page rendering you can find this page in PDF format [https://github.com/OPENNETWORKINGLAB/flowvisor/wiki/API_Changes.pdf here].
 
 = API Changes =
 
