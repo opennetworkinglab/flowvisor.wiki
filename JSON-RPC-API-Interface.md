@@ -1,6 +1,6 @@
 ## XML-RPC Interface deprecated
 
-XML-RPC interface as of 1.0 is now deprecated. It is still included in FlowVisor, but as part of the upgrade procedure it is moved to port 8081. 
+XML-RPC interface as of 1.0 is now deprecated. It is still included in FlowVisor, and as part of the upgrade procedure it is not touched, ie. it remains running on port 8080. But, that said, you are advised to update your procedure to the JSON API. 
 
 **The fvctl utility for the XML-RPC interface is now called fvctl-xml**
 
