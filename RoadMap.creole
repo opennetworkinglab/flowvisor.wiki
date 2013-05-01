@@ -4,6 +4,25 @@ Here is a list of stable, unstable, and stable verions of FlowVisor. On top of t
 
 = Current Versions 
 
+FlowVisor 1.0.3 : April 30 2013
+    * FLOWVISOR-187 : Log level of packets not matching any slice in Flowvisor
+    * FLOWVISOR-217 : Clients can't detect failures that happen after a request is accepted
+
+= Previous Releases 
+
+FlowVisor 1.0.2 : April 29 2013
+    * FLOWVISOR-193 : fvctl add-flowspace <match> not working Right
+    * FLOWVISOR-195 : improve error reporting when FV is not running
+    * FLOWVISOR-197 : more concise fvctl actions w/default empty password
+    * FLOWVISOR-201 : Typo in system restart script
+    * FLOWVISOR-203 : No error message when trying to run FV with another controller already running
+    * FLOWVISOR-204 : Unfriendly error message when running fvctl to non-running FlowVisor
+    * FLOWVISOR-207 : different result when running from script vs copying/pasting commands
+    * FLOWVISOR-216 : Undo changes to default port configurations
+
+FlowVisor 1.0.1 : April 15 2013
+    * Added OpenFlow spec (see 1.0.1 OpenFlow Spec) normalisation code.
+
 FlowVisor 1.0.0 : February 28 2013
     * FLOWVISOR-161 : Make it easy for GENI people to find versions other than the latest
     * FLOWVISOR-160 : FV does not negotiate an acceptable OpenFlow version if a switch advertises >1.0
@@ -25,8 +44,6 @@ FlowVisor 1.0.0 : February 28 2013
     * FLOWVISOR-24  : need to flush old flow entries
     * FLOWVISOR-7   : Queue_stats: FV doesn't filter the ports for a slice
     * FLOWVISOR-6   : Aggregate_flow_stats_req: FV doesn't extract the request
-
-= Previous Releases 
 
 * Staging - [[FlowVisor 0.10.0 | https://github.com/OPENNETWORKINGLAB/flowvisor/issues?milestone=1&state=open]] - Released Date 11/30/2013
     ** FLOWVISOR-32  Assign queue to slice
