@@ -290,6 +290,24 @@ None
 |-
 |
 [POST]
+:list-fs-status
+|
+<pre>
+{
+  "fs-id" : <flowspace-request-id>
+}
+</pre>
+|
+<pre>
+# SUCCESS = Great!
+# PENDING = In process
+# UNKNOWN = Unknown id
+# err_msg = an error msg
+   <string>
+</pre>
+|-
+|
+[POST]
 :list-version
 |
 <pre>
