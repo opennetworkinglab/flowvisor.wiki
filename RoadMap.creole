@@ -20,8 +20,8 @@ FlowVisor 1.0.2 : April 29 2013
     * FLOWVISOR-207 : different result when running from script vs copying/pasting commands
     * FLOWVISOR-216 : Undo changes to default port configurations
 
-FlowVisor 1.0.1 : April 15 2013
-    * Added OpenFlow spec (see 1.0.1 OpenFlow Spec) normalisation code.
+FlowVisor 1.0.1 : April 9 2013
+    * FLOWVISOR-224 : Added OpenFlow spec (see 1.0.1 OpenFlow Spec) normalisation code.
 
 FlowVisor 1.0.0 : February 28 2013
     * FLOWVISOR-161 : Make it easy for GENI people to find versions other than the latest
