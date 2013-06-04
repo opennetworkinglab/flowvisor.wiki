@@ -653,8 +653,10 @@ None
 
 # event-type is:
 # FLOWTABLE_CALLBACK
-# Eg.  ./fvctl.py register-event-callback http://127.0.0.1:8000 foo FLOWTABLE_CALLBACK alice -d 3
-# dpid is optional, if not specified with the -d option, the api will consider it as all dpids.
+# Eg.  ./fvctl.py register-event-callback http://127.0.0.1:8000 
+# foo FLOWTABLE_CALLBACK alice -d 3
+# dpid is optional, if not specified with the -d option, 
+# the api will consider it as all dpids.
 {
   "url" : <url>,
   "method" : <method_name>,
@@ -688,7 +690,8 @@ struct ofp_flow_stats {
     packet_count; <int>
     byte_count; <int>
     # Actions
-    struct ofp_action_header actions; <map having the value as a list which contains maps of a map>
+    struct ofp_action_header actions; 
+    <map with a list which contains maps of a map>
 }; 
 </pre>
 |-
@@ -709,8 +712,10 @@ struct ofp_flow_stats {
 
 # event-type is:
 # FLOWTABLE_CALLBACK  
-# Eg.  ./fvctl.py unregister-event-callback http://127.0.0.1:8000 foo FLOWTABLE_CALLBACK alice -d 3
-# dpid is optional, if not specified with the -d option, the api will consider it as all dpids.
+# Eg.  ./fvctl.py unregister-event-callback http://127.0.0.1:8000 
+# foo FLOWTABLE_CALLBACK alice -d 3
+# dpid is optional, if not specified with the -d option, 
+# the api will consider it as all dpids.
 {
   "url" : <url>,
   "method" : <method_name>,
