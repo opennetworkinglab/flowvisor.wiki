@@ -650,10 +650,46 @@ None
   "event-type" : <ev_type>,
   "name" : <string>
 }
+
+# event-type is:
+# FLOWTABLE_CALLBACK
+# Eg.  ./fvctl.py register-event-callback http://127.0.0.1:8000 foo FLOWTABLE_CALLBACK alice -d 3
+# dpid is optional, if not specified with the -d option, the api will consider it as all dpids.
+{
+  "url" : <url>,
+  "method" : <method_name>,
+  "event-type" : <ev_type>,
+  "name" : <string>
+  "dpid" : <dpid>
+}
 </pre>
 |
 <pre>
- <boolean>  
+# event-type is:
+# DEVICE_CONNECTED  
+# SLICE_CONNECTED
+# SLICE_DISCONNECTED
+<boolean>  
+
+# event-type is:
+# FLOWTABLE_CALLBACK
+# Body of reply to OFPST_FLOW request. 
+struct ofp_flow_stats {
+    length; <int>
+    table_id; <int>
+    #Match
+    struct ofp_match match; <map of maps>
+    duration_sec; <int>
+    duration_nsec; <int>
+    priority; <int>
+    idle_timeout; <int>
+    hard_timeout; <int>
+    cookie; <int>
+    packet_count; <int>
+    byte_count; <int>
+    # Actions
+    struct ofp_action_header actions; <map having the value as a list which contains maps of a map>
+}; 
 </pre>
 |-
 |
@@ -670,11 +706,21 @@ None
   "event-type" : <ev_type>,
   "name" : <string>
 }
+
+# event-type is:
+# FLOWTABLE_CALLBACK  
+# Eg.  ./fvctl.py unregister-event-callback http://127.0.0.1:8000 foo FLOWTABLE_CALLBACK alice -d 3
+# dpid is optional, if not specified with the -d option, the api will consider it as all dpids.
+{
+  "url" : <url>,
+  "method" : <method_name>,
+  "event-type" : <ev_type>,
+  "name" : <string>
+  "dpid" : <dpid>
+}
 </pre>
 |
 <pre>
  <boolean>  
 </pre>
 |}
-
-API for obtaining OpenFlow stats will be added soon.
