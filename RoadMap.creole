@@ -3,13 +3,19 @@
 Here is a list of stable, unstable, and stable verions of FlowVisor. On top of this you will find details about the upcoming versions of FlowVisor.
 
 = Current Versions 
+* Stable - FlowVisor 1.2.0 : June 3 2013
+    ** FLOWVISOR-15: LLDP packet made by FlowVisor doesn't have "the end of LLDPDU" nor a TLV header before padding(0xcafebabe) 
+    **FLOWVISOR-59  : Flowvisor should be able to ask the flow table from the switch
+    **FLOWVISOR-62  : allow slice perms to be specfied with "rwd" in addition to by number
+    **FLOWVISOR-191 : fvctl add-flowspace should check whether a slice exist before returning
+    **FLOWVISOR-187 : Log level of packets not matching any slice in Flowvisor
+    **FLOWVISOR-158 : Control planes with multiple flowvisors should not broadcast LLDP packet-ins to all slices
 
+= Previous Releases 
 * Stable - FlowVisor 1.0.6 : May 10 2013
    ** FLOWVISOR-230 : fvctl list-slice-info gives confusing error message if you specify a non-existent slice
    ** FLOWVISOR-231 : fvctl and network specs
    ** FLOWVISOR-232 : Error adding flowspace rules with MAC addresses
-
-= Previous Releases 
 
 * Stable - FlowVisor 1.0.3 : April 30 2013
     ** FLOWVISOR-187 : Log level of packets not matching any slice in Flowvisor
@@ -77,11 +83,12 @@ Here is a list of stable, unstable, and stable verions of FlowVisor. On top of t
 
 = Upcoming Versions
 
-* Stable - [[FlowVisor 1.2.0 | https://github.com/OPENNETWORKINGLAB/flowvisor/issues?milestone=3&state=open]] - Planned Released Date 5/31/2013
-    ** FLOWVISOR-15: LLDP packet made by FlowVisor doesn't have "the end of LLDPDU" nor a TLV header before padding(0xcafebabe) 
-    ** FLOWVISOR-42 : need to virtualize flow_mod priorities
-    **FLOWVISOR-59  : Flowvisor should be able to ask the flow table from the switch
-    **FLOWVISOR-62  : allow slice perms to be specfied with "rwd" in addition to by number
-    **FLOWVISOR-68  : "monitoring slice" feature request
-    **FLOWVISOR-158 : Control planes with multiple flowvisors should not broadcast LLDP packet-ins to all slices
-    **FLOWVISOR-183 : Peer flowvisors have issues with slicing LLDP traffic
+* Stable - [[FlowVisor 1.4.0 | https://github.com/OPENNETWORKINGLAB/flowvisor/issues?milestone=3&state=open]] - Planned Released Date 8/31/2013
+    ** FLOWVISOR-23    slice names longer than 255 will break lldp 
+    ** FLOWVISOR-229   Don't destroy derby.log at startup
+    ** FLOWVISOR-215   Configuration variables aren't documented
+    ** FLOWVISOR-214   fvctl set-config with no arguments seems to succeed
+    ** FLOWVISOR-213   fvctl set-config should let you set all configurable variables
+    ** FLOWVISOR-212   fvctl get-config should show all configurable variables
+    ** FLOWVISOR-208   Flowspace rules should support ranges
+    ** FLOWVISOR-42    need to virtualize flow_mod priorities
