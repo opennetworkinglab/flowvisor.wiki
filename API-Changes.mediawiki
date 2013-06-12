@@ -468,10 +468,10 @@ None
 <pre>
 [
   {
-    "src-dpid" : <dpid>,
-    "src-port" : <port-no>,
-    "dst-dpid" : <dpid>,
-    "dst-port" : <port-no>
+    "srcDpid" : <dpid>,
+    "srcPort" : <port-no>,
+    "dstDpid" : <dpid>,
+    "dstPort" : <port-no>
   }
 ]
 </pre>
