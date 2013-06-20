@@ -7,6 +7,10 @@
 
 # Download
 
+* Make sure you have our public key (otherwise you won't be able to verify our signature)
+      * Obtain the repository public key: $ wget http://updates.onlab.us/GPG-KEY-ONLAB
+      * Install the repository public key: $ sudo apt-key add GPG-KEY-ONLAB
+
 * Get the latest Debian/Ubuntu binary from our repo: 
       * Add `deb http://updates.onlab.us/debian stable/` to your /etc/sources.list
       * `sudo apt-get update && sudo apt-get install flowvisor`
