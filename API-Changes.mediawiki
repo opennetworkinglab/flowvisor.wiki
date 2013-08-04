@@ -252,7 +252,7 @@ None
 </pre>
 |
 <pre>
-  <boolean>
+  <Integer - index Id>
 </pre> 
 |-
 |
@@ -285,7 +285,7 @@ None
 </pre>
 |
 <pre>
-  <boolean> 
+  <Integer - index Id> 
 </pre> 
 |-
 |
